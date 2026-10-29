@@ -13,7 +13,6 @@ export async function getNurseryPhotos(): Promise<Record<string, NurseryPhoto[]>
       src: urlFor(p).width(1200).height(810).fit('crop').auto('format').url(),
       alt: p.alt ?? `Eden ${doc.slug} nursery`,
     }))
-        console.log(JSON.stringify(docs.map(d => ({ slug: d.slug, count: d.photos?.length })), null, 2))
 
   }
   return result

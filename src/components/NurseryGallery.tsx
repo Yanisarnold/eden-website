@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { BUSINESS } from "@/data/business";
-import { NURSERY_PHOTOS, NurseryPhoto } from "@/data/nursery-media";
+import {  NurseryPhoto } from "@/data/nursery-media";
 import { EnquiryButton } from "./EnquiryModal";
 import { getNurseryPhotos } from "@/sanity/lib/nursery-photos";
 export function NurseryGallery({allphotos}: {allphotos: Record<string, NurseryPhoto[]>}) {

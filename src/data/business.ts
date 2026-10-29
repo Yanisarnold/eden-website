@@ -30,7 +30,7 @@ export const LOCATION_SERVICES = {
 } as const;
 
 type LocationServiceKey = keyof typeof LOCATION_SERVICES;
-
+// activities data
 export const ACTIVITY_CARDS = [
   {
     title: "Arts & crafts",
