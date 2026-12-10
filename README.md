@@ -28,17 +28,17 @@ The project uses Next.js 16.2.3, React 19.2.4, TypeScript and Tailwind CSS 4. It
 
 ## Where to edit
 
-| Content | File or folder |
-| --- | --- |
-| Homepage and other pages | `src/app/` |
-| Nursery details, opening times and contact information | `src/data/business.ts` |
-| Frequently asked questions | `src/data/faqs.ts` |
-| Fee PDF links | `src/data/fee-documents.ts` |
-| Image references and credits | `src/data/images.ts` |
-| Nursery gallery photos | `src/data/nursery-media.ts` |
-| Reviews | `src/data/reviews.ts` |
-| Shared interface elements | `src/components/` |
-| Local photos and logos | `public/` |
+| Content                                                | File or folder              |
+| ------------------------------------------------------ | --------------------------- |
+| Homepage and other pages                               | `src/app/`                  |
+| Nursery details, opening times and contact information | `src/data/business.ts`      |
+| Frequently asked questions                             | `src/data/faqs.ts`          |
+| Fee PDF links                                          | `src/data/fee-documents.ts` |
+| Image references and credits                           | `src/data/images.ts`        |
+| Nursery gallery photos                                 | `src/data/nursery-media.ts` |
+| Reviews                                                | `src/data/reviews.ts`       |
+| Shared interface elements                              | `src/components/`           |
+| Local photos and logos                                 | `public/`                   |
 
 Keep image credits and check usage rights before replacing or reusing third-party assets. Some images and services load from external URLs; the ZIP is not an offline copy of those services.
 

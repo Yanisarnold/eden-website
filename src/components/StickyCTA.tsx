@@ -51,7 +51,8 @@ export function StickyCTA() {
               Spaces and tours
             </p>
             <p className="text-sm text-charcoal-light truncate">
-              The best way to choose Eden is to visit your nearest nursery and meet the team.
+              The best way to choose Eden is to visit your nearest nursery and
+              meet the team.
             </p>
           </div>
 

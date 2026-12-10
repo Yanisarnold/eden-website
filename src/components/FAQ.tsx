@@ -25,8 +25,8 @@ export function FAQ() {
             Questions, <span className="script text-mauve">answered.</span>
           </h2>
           <p className="mt-6 text-charcoal-light max-w-2xl mx-auto">
-            The questions families ask most. If yours isn&apos;t here, message the
-            Eden team and we&apos;ll help.
+            The questions families ask most. If yours isn&apos;t here, message
+            the Eden team and we&apos;ll help.
           </p>
         </div>
 
@@ -43,7 +43,9 @@ export function FAQ() {
                 >
                   <span
                     className={`text-base md:text-lg font-normal transition-colors duration-200 ${
-                      isOpen ? "text-mauve-dark" : "text-charcoal group-hover:text-mauve"
+                      isOpen
+                        ? "text-mauve-dark"
+                        : "text-charcoal group-hover:text-mauve"
                     }`}
                     style={{ fontFamily: "var(--font-fraunces)" }}
                   >
@@ -55,7 +57,13 @@ export function FAQ() {
                       isOpen ? "bg-mauve text-ivory rotate-45" : "text-mauve"
                     }`}
                   >
-                    <svg viewBox="0 0 10 10" className="w-2.5 h-2.5" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <svg
+                      viewBox="0 0 10 10"
+                      className="w-2.5 h-2.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                    >
                       <line x1="5" y1="0" x2="5" y2="10" />
                       <line x1="0" y1="5" x2="10" y2="5" />
                     </svg>
