@@ -53,5 +53,6 @@ export const REVIEWS: Review[] = [
 export const REVIEW_SUMMARY = {
   averageRating: 5.0,
   totalReviews: 3,
-  context: "From Philomena's prior childminder profile — the nursery is newly opened.",
+  context:
+    "From Philomena's prior childminder profile — the nursery is newly opened.",
 } as const;

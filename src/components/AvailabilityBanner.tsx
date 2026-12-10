@@ -18,7 +18,10 @@ const defaultAvailability: Availability = {
   note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
 };
 
-export function AvailabilityBanner({ availability = defaultAvailability, locationName }: AvailabilityBannerProps) {
+export function AvailabilityBanner({
+  availability = defaultAvailability,
+  locationName,
+}: AvailabilityBannerProps) {
   const message = locationName
     ? `Hi Philomena, could I ask about current spaces at Eden ${locationName} and book a tour?`
     : BUSINESS.whatsappPrefill;
@@ -33,7 +36,10 @@ export function AvailabilityBanner({ availability = defaultAvailability, locatio
             </p>
           </div>
           <div className="lg:col-span-6">
-            <h2 className="text-2xl md:text-3xl font-light" style={{ fontFamily: "var(--font-fraunces)" }}>
+            <h2
+              className="text-2xl md:text-3xl font-light"
+              style={{ fontFamily: "var(--font-fraunces)" }}
+            >
               {availability.headline}
             </h2>
             <p className="mt-2 text-sm md:text-base text-ivory/85 leading-relaxed">

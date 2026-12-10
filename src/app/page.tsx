@@ -6,6 +6,8 @@ import { FAQ } from "@/components/FAQ";
 import { EnquiryButton } from "@/components/EnquiryModal";
 import { HomepageNurseryLocator } from "@/components/HomepageNurseryLocator";
 import { ActivityCards } from "@/components/ActivityCards";
+import { getHomepageHero } from "../sanity/lib/homepage";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
 
 interface RoomCard {
   title: string;
@@ -73,7 +75,17 @@ const visitSteps: Array<{
   },
 ];
 
-type EssentialIconName = "care" | "hours" | "early-years" | "languages" | "support" | "locations";
+type EssentialIconName =
+  "care" | "hours" | "early-years" | "languages" | "support" | "locations";
+const hero = await getHomepageHero();
+const slides = hero.length
+  ? hero
+  : [
+      {
+        src: sized(IMAGES.heroChildren, 1600, 82),
+        alt: IMAGES.heroChildren.alt,
+      },
+    ];
 
 const parentEssentials: Array<{
   icon: EssentialIconName;
@@ -244,20 +256,21 @@ export default function HomePage() {
     <>
       {/* Hero — a clear image, message and action sequence. */}
       <section className="relative isolate overflow-hidden bg-ivory">
-            <figure className="absolute inset-0 -z-10">
-              <Image
-                src={sized(IMAGES.heroChildren, 1600, 82)}
-                alt={IMAGES.heroChildren.alt}
+        <figure className="absolute inset-0 -z-10">
+          {/* <Image
+                src={hero?.src ?? sized(IMAGES.heroChildren, 1600, 82)}
+                alt={hero?.alt ?? IMAGES.heroChildren.alt}
                 fill
                 priority
                 sizes="100vw"
                 className="object-cover object-center"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ivory/95 via-ivory/80 to-ivory/10"
-                aria-hidden="true"
-              />
-            </figure>
+          /> */}
+          <HeroSlideshow slides={slides} />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ivory/95 via-ivory/80 to-ivory/10"
+            aria-hidden="true"
+          />
+        </figure>
         <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-6 sm:py-28 lg:py-36">
           <div className="max-w-xl">
             <div className="text-left">
@@ -268,9 +281,13 @@ export default function HomePage() {
                 className="mt-5 text-[3.15rem] font-light leading-[0.93] tracking-[-0.035em] text-charcoal sm:text-6xl lg:text-[4rem] xl:text-[4.75rem]"
                 style={{ fontFamily: "var(--font-fraunces)" }}
               >
-                <span className="block lg:whitespace-nowrap">A small group,</span>
+                <span className="block lg:whitespace-nowrap">
+                  A small group,
+                </span>
                 <span className="block lg:whitespace-nowrap">built around</span>
-                <span className="script block text-eden-green">your child.</span>
+                <span className="script block text-eden-green">
+                  your child.
+                </span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-charcoal-light sm:text-lg">
                 Calm, considered early-years care where every child is known,
@@ -285,7 +302,6 @@ export default function HomePage() {
                   Book a Tour
                 </EnquiryButton>
               </div>
-
             </div>
           </div>
         </div>
@@ -330,12 +346,14 @@ export default function HomePage() {
               >
                 Find the right room.
                 <br />
-                <span className="script text-mauve">Visit when you&apos;re ready.</span>
+                <span className="script text-mauve">
+                  Visit when you&apos;re ready.
+                </span>
               </h2>
               <p className="mt-6 text-charcoal-light leading-relaxed">
-                Tell us your child&apos;s age, the days you need and when you&apos;d like
-                them to start. We&apos;ll help you contact the nearest Eden nursery,
-                check the right room and arrange a visit.
+                Tell us your child&apos;s age, the days you need and when
+                you&apos;d like them to start. We&apos;ll help you contact the
+                nearest Eden nursery, check the right room and arrange a visit.
               </p>
               <EnquiryButton
                 intent="General nursery enquiry"
@@ -355,7 +373,10 @@ export default function HomePage() {
                     <span className="flex h-14 w-14 items-center justify-center rounded-[1.2rem] bg-eden-green text-white shadow-[0_10px_24px_rgba(64,93,37,0.18)]">
                       <SectionIcon name={step.icon} />
                     </span>
-                    <span className="text-sm font-medium tracking-[0.18em] text-eden-green/55" aria-hidden="true">
+                    <span
+                      className="text-sm font-medium tracking-[0.18em] text-eden-green/55"
+                      aria-hidden="true"
+                    >
                       0{index + 1}
                     </span>
                   </div>
@@ -382,7 +403,9 @@ export default function HomePage() {
             <h2 className="text-4xl font-light leading-[1.04] text-charcoal sm:text-5xl lg:text-6xl">
               Practical nursery care,
               <br className="hidden sm:block" />
-              <span className="script text-eden-green">built around family life.</span>
+              <span className="script text-eden-green">
+                built around family life.
+              </span>
             </h2>
           </div>
 
@@ -479,7 +502,9 @@ export default function HomePage() {
               Daily life at Eden.
             </h2>
             <p className="text-charcoal-light leading-relaxed">
-              From playful discovery to quiet rest, every part of the day at Eden is designed to help children learn, grow and feel truly at home.
+              From playful discovery to quiet rest, every part of the day at
+              Eden is designed to help children learn, grow and feel truly at
+              home.
             </p>
           </div>
           <ActivityCards />
@@ -545,10 +570,21 @@ export default function HomePage() {
               </h2>
               <div className="space-y-5 text-charcoal-light leading-relaxed text-base md:text-lg">
                 <p>
-                  Eden is built on familiar faces, calm rooms and close relationships with every family. Every child settles into an age-appropriate room with a steady routine and all the time they need to feel truly at home, at their own pace.
+                  Eden is built on familiar faces, calm rooms and close
+                  relationships with every family. Every child settles into an
+                  age-appropriate room with a steady routine and all the time
+                  they need to feel truly at home, at their own pace.
                 </p>
                 <p>
-                  Our team speaks English, French and Arabic, helping families from all backgrounds communicate with warmth and ease — and we&apos;re always happy to explore other ways to support communication too. We welcome children of all abilities and needs, and our team is SEND trained. If your child is autistic, has ADHD, speech and language needs, allergies, asthma or any other additional needs, do let us know before your visit — we&apos;ll be glad to talk through how we can support them safely and well, together with you.
+                  Our team speaks English, French and Arabic, helping families
+                  from all backgrounds communicate with warmth and ease — and
+                  we&apos;re always happy to explore other ways to support
+                  communication too. We welcome children of all abilities and
+                  needs, and our team is SEND trained. If your child is
+                  autistic, has ADHD, speech and language needs, allergies,
+                  asthma or any other additional needs, do let us know before
+                  your visit — we&apos;ll be glad to talk through how we can
+                  support them safely and well, together with you.
                 </p>
               </div>
 
@@ -622,13 +658,19 @@ export default function HomePage() {
 
           <div className="space-y-6 text-charcoal-light leading-relaxed text-center md:text-lg">
             <p>
-              I started out as an Ofsted-registered childminder, driven by one simple goal: to help families feel truly confident about the care their child received, every single day — safe, warm, personal and consistent.
+              I started out as an Ofsted-registered childminder, driven by one
+              simple goal: to help families feel truly confident about the care
+              their child received, every single day — safe, warm, personal and
+              consistent.
             </p>
             <p>
-              That same standard is the heartbeat of every Eden nursery today, shaping our teams, our daily routines, our safeguarding and the way we speak with families.
+              That same standard is the heartbeat of every Eden nursery today,
+              shaping our teams, our daily routines, our safeguarding and the
+              way we speak with families.
             </p>
             <p>
-              Come and visit your nearest nursery, meet the team, and see for yourself how your child feels the moment they walk into the room.
+              Come and visit your nearest nursery, meet the team, and see for
+              yourself how your child feels the moment they walk into the room.
             </p>
             <p
               className="pt-4 italic text-mauve"
@@ -636,7 +678,12 @@ export default function HomePage() {
             >
               — Philomena Sadia, Founder
             </p>
-            <EnquiryButton intent="Book a tour" className="inline-flex rounded-full bg-eden-green px-8 py-4 text-sm text-white">Book a tour</EnquiryButton>
+            <EnquiryButton
+              intent="Book a tour"
+              className="inline-flex rounded-full bg-eden-green px-8 py-4 text-sm text-white"
+            >
+              Book a tour
+            </EnquiryButton>
           </div>
         </div>
       </section>

@@ -12,30 +12,30 @@
 
 :root {
   /* Client-approved brand source of truth */
-  --eden-gold: #E7B274;
-  --eden-brown: #7B5636;
-  --eden-green: #405D25;
+  --eden-gold: #e7b274;
+  --eden-brown: #7b5636;
+  --eden-green: #405d25;
 
   /* Established neutral tones — all interface text resolves here, never brown */
-  --ink: #2B2A26;
-  --ink-soft: #6B6661;
-  --surface: #FFFFFF;
-  --surface-warm: #FAF6EC;
-  --line-soft: #D7C8AD;
+  --ink: #2b2a26;
+  --ink-soft: #6b6661;
+  --surface: #ffffff;
+  --surface-warm: #faf6ec;
+  --line-soft: #d7c8ad;
   --radius-card: 1.75rem;
 
   /* Brand green primary (legacy name: mauve) */
   --mauve: var(--eden-green);
-  --mauve-light: #6F8A44;
-  --mauve-dark: #2F451B;
-  --mauve-soft: #EEF4E7;
+  --mauve-light: #6f8a44;
+  --mauve-dark: #2f451b;
+  --mauve-soft: #eef4e7;
 
   /* Quiet page and section surfaces (legacy name: ivory) */
   --ivory: var(--surface);
   --ivory-warm: var(--surface-warm);
 
   /* Gold remains an accent; legacy surfaces now resolve to quiet neutrals */
-  --stone: #FFF8EC;
+  --stone: #fff8ec;
   --stone-border: var(--line-soft);
   --stone-light: var(--surface-warm);
 
@@ -93,7 +93,7 @@
 
   /* Legacy gold/black aliases — map to the supplied Eden palette */
   --color-gold: var(--eden-gold);
-  --color-gold-light: #F2CCA0;
+  --color-gold-light: #f2cca0;
   --color-gold-dark: var(--eden-brown);
   --color-black: var(--charcoal);
   --color-white: var(--ivory);
@@ -106,7 +106,7 @@
 body {
   background: var(--ivory);
   color: var(--charcoal);
-  font-family: var(--font-body, 'Outfit', sans-serif);
+  font-family: var(--font-body, "Outfit", sans-serif);
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -133,8 +133,13 @@ footer :where(p, a):not([class*="uppercase"]):not(.fine-print) {
   line-height: 1.5;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-sans, 'Fraunces', serif);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans, "Fraunces", serif);
   font-weight: 400;
   letter-spacing: -0.01em;
 }
@@ -161,7 +166,7 @@ html {
 
 .mauve-underline::after,
 .sage-underline::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -8px;
   left: 50%;
@@ -172,9 +177,12 @@ html {
 }
 
 /* legacy alias from divine template */
-.gold-underline { position: relative; display: inline-block; }
+.gold-underline {
+  position: relative;
+  display: inline-block;
+}
 .gold-underline::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -8px;
   left: 50%;
@@ -185,7 +193,9 @@ html {
 }
 
 .service-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .service-card:hover {
@@ -208,13 +218,21 @@ html {
   animation: fadeInUp 0.8s ease forwards;
 }
 
-.animate-delay-100 { animation-delay: 0.1s; }
-.animate-delay-200 { animation-delay: 0.2s; }
-.animate-delay-300 { animation-delay: 0.3s; }
-.animate-delay-400 { animation-delay: 0.4s; }
+.animate-delay-100 {
+  animation-delay: 0.1s;
+}
+.animate-delay-200 {
+  animation-delay: 0.2s;
+}
+.animate-delay-300 {
+  animation-delay: 0.3s;
+}
+.animate-delay-400 {
+  animation-delay: 0.4s;
+}
 
 .script {
-  font-family: var(--font-sans, 'Fraunces', serif);
+  font-family: var(--font-sans, "Fraunces", serif);
   font-style: italic;
   font-weight: 300;
 }
@@ -277,7 +295,9 @@ html {
 
 .eden-map-marker.is-selected {
   background: var(--eden-brown);
-  box-shadow: 0 0 0 5px rgba(231, 178, 116, 0.32), 0 5px 14px rgba(43, 63, 24, 0.3);
+  box-shadow:
+    0 0 0 5px rgba(231, 178, 116, 0.32),
+    0 5px 14px rgba(43, 63, 24, 0.3);
 }
 
 @media (max-width: 640px) {

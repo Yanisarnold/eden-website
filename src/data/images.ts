@@ -98,23 +98,35 @@ export const IMAGES = {
 export const GALLERY_IMAGES = [
   {
     title: "Main playroom",
-    description: "A bright, colourful room set up for group play, early learning and movement.",
+    description:
+      "A bright, colourful room set up for group play, early learning and movement.",
     image: IMAGES.homeHero,
   },
   {
     title: "Indoor climbing and movement",
-    description: "A dedicated space for physical confidence, balance and active play indoors.",
-    image: { ...IMAGES.roomToddlers, baseUrl: "/eden-gallery/climbing-frame.jpeg", alt: "Indoor climbing frame and slide" },
+    description:
+      "A dedicated space for physical confidence, balance and active play indoors.",
+    image: {
+      ...IMAGES.roomToddlers,
+      baseUrl: "/eden-gallery/climbing-frame.jpeg",
+      alt: "Indoor climbing frame and slide",
+    },
   },
   {
     title: "Creative learning room",
-    description: "Display boards, tables and resources for project work, mark-making and small-group activities.",
+    description:
+      "Display boards, tables and resources for project work, mark-making and small-group activities.",
     image: IMAGES.roomOutdoors,
   },
   {
     title: "Preschool room",
-    description: "A warm preschool environment with low tables, visual displays and familiar routines.",
-    image: { ...IMAGES.roomPreschool, baseUrl: "/eden-gallery/preschool-room.jpeg", alt: "Eden Streatham preschool room" },
+    description:
+      "A warm preschool environment with low tables, visual displays and familiar routines.",
+    image: {
+      ...IMAGES.roomPreschool,
+      baseUrl: "/eden-gallery/preschool-room.jpeg",
+      alt: "Eden Streatham preschool room",
+    },
   },
   {
     title: "Reading and quiet corner",
@@ -123,7 +135,8 @@ export const GALLERY_IMAGES = [
   },
   {
     title: "Early years resources",
-    description: "Hands-on toys, role-play resources and colourful learning areas for younger children.",
+    description:
+      "Hands-on toys, role-play resources and colourful learning areas for younger children.",
     image: IMAGES.aboutHero,
   },
   {

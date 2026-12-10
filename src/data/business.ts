@@ -8,7 +8,6 @@
  *   - Founder's Childcare.co.uk childminder profile (Croydon CR0)
  */
 
-
 export const LOCATION_SERVICES = {
   toddlers: {
     title: "Toddlers",
@@ -25,31 +24,36 @@ export const LOCATION_SERVICES = {
   afterschool: {
     title: "After-school club",
     age: "Ask about age availability",
-    summary: "A welcoming place to play and unwind after school. Ask our team about school pick-up and drop-off, availability and arrangements.",
+    summary:
+      "A welcoming place to play and unwind after school. Ask our team about school pick-up and drop-off, availability and arrangements.",
   },
 } as const;
 
 type LocationServiceKey = keyof typeof LOCATION_SERVICES;
-
+// activities data
 export const ACTIVITY_CARDS = [
   {
     title: "Arts & crafts",
-    summary: "Painting, mark-making, collage and creative projects that help children build confidence and fine motor skills.",
+    summary:
+      "Painting, mark-making, collage and creative projects that help children build confidence and fine motor skills.",
     image: "/eden-activities/arts-and-colours.jpg",
   },
   {
     title: "Outdoor play",
-    summary: "Fresh-air play, climbing, movement games and garden time built into the weekly rhythm.",
+    summary:
+      "Fresh-air play, climbing, movement games and garden time built into the weekly rhythm.",
     image: "/eden-activities/outdoor-play.jpeg",
   },
   {
     title: "Early learning",
-    summary: "Stories, language, numbers, music and guided play matched to each age group and room.",
+    summary:
+      "Stories, language, numbers, music and guided play matched to each age group and room.",
     image: "/eden-activities/early-learning.jpg",
   },
   {
     title: "Meals & routines",
-    summary: "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
+    summary:
+      "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
     image: "/eden-activities/meals-and-routines.jpg",
   },
 ] as const;
@@ -62,9 +66,9 @@ export const BUSINESS = {
   leadApiUrl: "/api",
   tagline: "A small group, built around your child.",
   practitioner: {
-    firstName: "Philomena",
+    firstName: "Philomene",
     lastName: "Sadia",
-    fullName: "Philomena Sadia",
+    fullName: "Philomene Sadia",
     role: "Founder & Manager",
     credentialLine:
       "Ofsted Registered · Safeguarding DSL · SENCO Training · Paediatric First Aid",
@@ -120,7 +124,8 @@ export const BUSINESS = {
       postcode: "CR0 2QA",
       display: "57 Pawsons Road, Thornton Heath, Croydon CR0 2QA",
       localArea: "Thornton Heath and Croydon",
-      strapline: "Eden nursery care for families in Thornton Heath, Croydon and nearby areas.",
+      strapline:
+        "Eden nursery care for families in Thornton Heath, Croydon and nearby areas.",
       overview:
         "Eden Croydon offers toddler and pre-school care with familiar routines, early learning and close communication with parents.",
       availability: {
@@ -128,8 +133,18 @@ export const BUSINESS = {
         headline: "Now enrolling across our rooms",
         note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
       },
-      services: ["toddlers", "preschool", "afterschool"] satisfies LocationServiceKey[],
-      hours: "Monday to Friday, 7:00 am–8:00 pm",
+      services: [
+        "toddlers",
+        "preschool",
+        "afterschool",
+      ] satisfies LocationServiceKey[],
+      hours: "Open Mon-Fri 07:00-18:00",
+      ofsted: "",
+      tags: [
+        "Spacious outdoor garden",
+        "Dedicated sensory room",
+        "Excellent transport links",
+      ],
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=57+Pawsons+Road+Thornton+Heath+Croydon+CR0+2QA",
       embedQuery:
@@ -156,8 +171,20 @@ export const BUSINESS = {
         headline: "Now enrolling across our rooms",
         note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
       },
-      services: ["toddlers", "preschool", "afterschool"] satisfies LocationServiceKey[],
-      hours: "Monday to Friday, 7:00 am–7:00 pm",
+      services: [
+        "toddlers",
+        "preschool",
+        "afterschool",
+      ] satisfies LocationServiceKey[],
+      hours: "Open Mon-Fri 07:00-19:00",
+      ofsted: "",
+      tags: [
+        "Spacious outdoor garden",
+        "Dedicated sensory room",
+        "Excellent transport links",
+        "Multiple rooms",
+        "Local communities",
+      ],
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Eden+Childcare+Nursery+Pre-school+211-213+Streatham+High+Road+London+SW16+6EG",
       embedQuery:
@@ -176,7 +203,8 @@ export const BUSINESS = {
       postcode: "ME2 2HG",
       display: "St Justus Church, Clifton Close, Rochester, Kent ME2 2HG",
       localArea: "Rochester and Medway",
-      strapline: "Eden nursery care for families in Rochester, Medway and nearby areas.",
+      strapline:
+        "Eden nursery care for families in Rochester, Medway and nearby areas.",
       overview:
         "Eden Rochester offers toddler and pre-school care with safe routines, purposeful play and a calm start for each child.",
       availability: {
@@ -185,7 +213,13 @@ export const BUSINESS = {
         note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
       },
       services: ["toddlers", "preschool"] satisfies LocationServiceKey[],
-      hours: "Monday to Friday, 7:00 am–7:00 pm",
+      hours: "Open Mon-Fri 07:00-19:00",
+      ofsted: "Expected Standard",
+      tags: [
+        "Spacious outdoor garden",
+        "Bull Pen Area",
+        "Excellent hallway space",
+      ],
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=St+Justus+Church+Clifton+Close+Rochester+Kent+ME2+2HG",
       embedQuery:
@@ -194,7 +228,7 @@ export const BUSINESS = {
     },
     {
       slug: "holden-park",
-      comingSoon: false,
+      comingSoon: true,
       name: "Holden Park Pre-school",
       shortName: "Holden Park",
       line1: "Gospel Hall, Rear of 61 Prospect Road",
@@ -202,9 +236,11 @@ export const BUSINESS = {
       city: "Tunbridge Wells",
       region: "Kent",
       postcode: "TN4 0EH",
-      display: "Gospel Hall, Rear of 61 Prospect Road, Southborough, Tunbridge Wells TN4 0EH",
+      display:
+        "Gospel Hall, Rear of 61 Prospect Road, Southborough, Tunbridge Wells TN4 0EH",
       localArea: "Southborough and Tunbridge Wells",
-      strapline: "Eden toddler and pre-school care for families in Southborough and Tunbridge Wells.",
+      strapline:
+        "Eden toddler and pre-school care for families in Southborough and Tunbridge Wells.",
       overview:
         "Holden Park offers toddler and pre-school care with secure routines, purposeful play and close communication with parents.",
       availability: {
@@ -214,7 +250,14 @@ export const BUSINESS = {
       },
       services: ["toddlers", "preschool"] satisfies LocationServiceKey[],
       phone: { display: "01892 520626", telUrl: "tel:+441892520626" },
-      hours: "Monday to Friday, 7:30 am–6:00 pm",
+      hours: "Open Mon-Fri 07:00-19:00",
+      ofsted: "",
+      inspectionResult: false,
+      tags: [
+        "Spacious outdoor garden",
+        "Dedicated sensory room",
+        "Excellent transport links",
+      ],
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Holden+Park+Gospel+Hall+Rear+of+61+Prospect+Road+Southborough+Tunbridge+Wells+TN4+0EH",
       embedQuery:
@@ -263,7 +306,8 @@ export const BUSINESS = {
       handle: "edenchildcaregroup",
       url: "https://www.instagram.com/edenchildcaregroup/",
     },
-    google: "https://www.google.com/maps/search/?api=1&query=Edenchildcare+SW16+6EG",
+    google:
+      "https://www.google.com/maps/search/?api=1&query=Edenchildcare+SW16+6EG",
   },
 
   whatsappPrefill:
