@@ -1,16 +1,16 @@
-import { getDownload } from "@/sanity/lib/getDownloads"; // use the file where you put getDownload
+import { getFeeDocuments } from "@/sanity/lib/getDownloads";
 
 export async function DownloadButton() {
-  const file = await getDownload();
-  if (!file) return null;
+  const { all: url } = await getFeeDocuments();
+  if (!url) return null;
 
   return (
     <a
-      href={file.href}
+      href={url}
       download
       className="inline-flex rounded-full bg-eden-green px-7 py-3 text-white"
     >
-      {file.label}
+      Download all fees (PDF)
     </a>
   );
 }
