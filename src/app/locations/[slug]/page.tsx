@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import {
   BUSINESS,
@@ -10,11 +9,10 @@ import {
   whatsappLink,
 } from "@/data/business";
 import { ActivityCards } from "@/components/ActivityCards";
-import { NURSERY_PHOTOS } from "@/data/nursery-media";
-
 import { EnquiryButton } from "@/components/EnquiryModal";
 import { getNurseryPhotos } from "@/sanity/lib/nursery-photos";
-const photos = await getNurseryPhotos();
+import { BackgroundCarousel } from "@/components/BackgroundCarousel";
+import { GallerySlideshow } from "@/components/GallerySlideShows";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -44,6 +42,8 @@ export default async function LocationPage({ params }: PageProps) {
   const { slug } = await params;
   const location = BUSINESS.locations.find((item) => item.slug === slug);
   if (!location) notFound();
+  const photos = await getNurseryPhotos();
+  const gallery = photos[location.slug] ?? [];
 
   const locationWhatsApp = whatsappLink(
     `Hi Philomena, I found Eden Childcare online - could I ask about ${location.shortName} availability and book a tour?`,
@@ -76,27 +76,11 @@ export default async function LocationPage({ params }: PageProps) {
   return (
     <>
       <section className="relative isolate overflow-hidden border-b border-charcoal/10 bg-ivory pb-16 pt-20 md:pb-24 md:pt-32">
-        <div
-          className="pointer-events-none absolute inset-0 -z-10"
-          aria-hidden="true"
-        >
-          {NURSERY_PHOTOS[slug][0] && (
-            <Image
-              src={photos[slug][0].src}
-              alt=""
-              fill
-              sizes="100vw"
-              className="object-cover opacity-80"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-b from-ivory/85 via-ivory/78 to-ivory" />
-        </div>
+        <BackgroundCarousel photos={gallery} />
         <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-end gap-10 px-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-xs tracking-[0.4em] uppercase text-mauve-dark mb-6">
-              {location.comingSoon
-                ? "Eden — new nursery"
-                : `Eden ${location.shortName}`}
+              {location.comingSoon ? "Eden — new nursery" : `Eden `}
             </p>
             <h1
               className="text-5xl md:text-7xl font-light leading-tight text-charcoal"
@@ -120,6 +104,7 @@ export default async function LocationPage({ params }: PageProps) {
               {location.overview}
             </p>
           </div>
+
           {/* nursery page card  */}
           <div className="rounded-[2rem] border border-charcoal/10 border-t-4 border-t-eden-gold bg-white/95 p-7 shadow-[0_22px_60px_rgba(43,42,38,0.10)] backdrop-blur-sm md:p-8 lg:col-span-5">
             <p className="text-[10px] tracking-[0.3em] uppercase text-mauve-dark mb-4">
@@ -134,7 +119,7 @@ export default async function LocationPage({ params }: PageProps) {
             ) : (
               <address className="not-italic text-charcoal leading-relaxed mb-6">
                 <span className="block font-medium">
-                  Eden Childcare {location.shortName}
+                  {/* Eden Childcare {location.shortName} */}
                 </span>
                 <span className="block text-charcoal-light">
                   {roadNameWithoutNumber(location.line1)}
@@ -171,7 +156,7 @@ export default async function LocationPage({ params }: PageProps) {
                   {location.availability.headline}
                 </p>
                 <p className="mt-2 text-sm text-charcoal-light leading-relaxed">
-                  {location.availability.note}
+                  {/* {location.availability.note} */}
                 </p>
               </div>
             )}
@@ -262,7 +247,15 @@ export default async function LocationPage({ params }: PageProps) {
           </div>
         </div>
       </section>
-
+      {gallery.length > 1 && (
+        <section className="bg-ivory pt-16 pb-6">
+          <div className="mx-auto max-w-6xl px-6">
+            <GallerySlideshow
+              slides={gallery.map((p) => ({ src: p.src, alt: p.alt ?? "" }))}
+            />
+          </div>
+        </section>
+      )}
       <section className="border-b border-charcoal/10 bg-white py-20 md:py-24">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mb-10">

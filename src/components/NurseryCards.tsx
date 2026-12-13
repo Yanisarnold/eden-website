@@ -47,23 +47,7 @@ export function NurserCard() {
               <h3
                 className="text-3xl font-light text-charcoal"
                 style={{ fontFamily: "var(--font-fraunces)" }}
-              >
-                {location.shortName}
-                  {/* {ofsted ? (
-              <div className="flex flex-col items-start gap-2">
-                  <span className="flex items-center gap-3">
-                    {[0].map((i) => (
-                      <span
-                        key={i}
-                        className="h-5 w-5 shrink-0 rounded-full bg-[#2ecc40]"
-                      />
-                    ))}
-                    </span> 
-                </div>
-            ) : (
-              <p>No inspection result yet.</p>
-            )} */}
-              </h3>
+              ></h3>
               <p className="mt-3 text-sm leading-relaxed text-charcoal-light">
                 {address}
               </p>

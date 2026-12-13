@@ -4,7 +4,7 @@ import { BUSINESS, whatsappLink } from "@/data/business";
 type Availability = {
   label: string;
   headline: string;
-  note: string;
+  // note: string;
 };
 
 type AvailabilityBannerProps = {
@@ -15,7 +15,7 @@ type AvailabilityBannerProps = {
 const defaultAvailability: Availability = {
   label: "Current availability",
   headline: "Now enrolling across our rooms",
-  note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
+  // note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
 };
 
 export function AvailabilityBanner({
@@ -43,7 +43,7 @@ export function AvailabilityBanner({
               {availability.headline}
             </h2>
             <p className="mt-2 text-sm md:text-base text-ivory/85 leading-relaxed">
-              {availability.note}
+              {/* {availability.note} */}
             </p>
           </div>
           <div className="lg:col-span-3 flex lg:justify-end">

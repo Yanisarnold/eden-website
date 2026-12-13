@@ -45,13 +45,37 @@ export const ACTIVITY_CARDS = [
     image: "/eden-activities/outdoor-play.jpeg",
   },
   {
-    title: "Early learning",
+    title: "Maths",
     summary:
       "Stories, language, numbers, music and guided play matched to each age group and room.",
     image: "/eden-activities/early-learning.jpg",
   },
   {
-    title: "Meals & routines",
+    title: "Physical Development",
+    summary:
+      "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
+    image: "/eden-activities/meals-and-routines.jpg",
+  },
+  {
+    title: "Literacy",
+    summary:
+      "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
+    image: "/eden-activities/meals-and-routines.jpg",
+  },
+  {
+    title: "Communication & Languages",
+    summary:
+      "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
+    image: "/eden-activities/meals-and-routines.jpg",
+  },
+  {
+    title: "Understanding the World",
+    summary:
+      "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
+    image: "/eden-activities/meals-and-routines.jpg",
+  },
+  {
+    title: "PSED",
     summary:
       "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
     image: "/eden-activities/meals-and-routines.jpg",
@@ -131,7 +155,7 @@ export const BUSINESS = {
       availability: {
         label: "Croydon spaces",
         headline: "Now enrolling across our rooms",
-        note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
+        // note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
       },
       services: [
         "toddlers",
@@ -169,7 +193,7 @@ export const BUSINESS = {
       availability: {
         label: "Streatham spaces",
         headline: "Now enrolling across our rooms",
-        note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
+        // note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
       },
       services: [
         "toddlers",
@@ -210,7 +234,7 @@ export const BUSINESS = {
       availability: {
         label: "Rochester spaces",
         headline: "Now enrolling across our rooms",
-        note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
+        // note: "Call or WhatsApp the team for the latest room-by-room details and to arrange a visit.",
       },
       services: ["toddlers", "preschool"] satisfies LocationServiceKey[],
       hours: "Open Mon-Fri 07:00-19:00",
