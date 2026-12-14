@@ -45,3 +45,6 @@ next-env.d.ts
 .env 
 .env.*
 !.env.example
+
+.set-up.md
+.NextJS_DevSecOps_AWS_Security_Learning_Guide.md
