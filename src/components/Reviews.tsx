@@ -22,7 +22,10 @@ export function Reviews() {
 
           {/* Rating summary */}
           <div className="mt-10 inline-flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
-            <div className="flex items-center gap-1" aria-label={`${REVIEW_SUMMARY.averageRating} out of 5 stars`}>
+            <div
+              className="flex items-center gap-1"
+              aria-label={`${REVIEW_SUMMARY.averageRating} out of 5 stars`}
+            >
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} />
               ))}
@@ -60,7 +63,10 @@ export function Reviews() {
               </span>
 
               {/* Stars */}
-              <div className="flex items-center gap-1" aria-label="5 out of 5 stars">
+              <div
+                className="flex items-center gap-1"
+                aria-label="5 out of 5 stars"
+              >
                 {Array.from({ length: review.rating }).map((_, i) => (
                   <Star key={i} small />
                 ))}

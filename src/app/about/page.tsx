@@ -32,8 +32,22 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About Eden"
-        title={<>From a trusted childminder<br /><span className="script text-eden-green">to a nursery built around you.</span></>}
-        description={<>Eden Childcare Group is led by {BUSINESS.practitioner.fullName}, bringing a warm, family-centred approach to the rooms, routines and care offered across Eden.</>}
+        title={
+          <>
+            From a trusted childminder
+            <br />
+            <span className="script text-eden-green">
+              to a nursery built around you.
+            </span>
+          </>
+        }
+        description={
+          <>
+            Eden Childcare Group is led by {BUSINESS.practitioner.fullName},
+            bringing a warm, family-centred approach to the rooms, routines and
+            care offered across Eden.
+          </>
+        }
         image={IMAGES.aboutHero}
       >
         <TeamButton className="inline-flex rounded-full bg-eden-green px-9 py-4 text-xs font-medium uppercase tracking-[0.22em] text-white transition hover:bg-sage-dark">
@@ -90,13 +104,14 @@ export default function AboutPage() {
                   as an Ofsted-registered childminder before growing Eden into a
                   nursery and pre-school. Her background spans nursery
                   operations, staff recruitment and training, curriculum
-                  development, safeguarding, SENCO support and parent engagement.
+                  development, safeguarding, SENCO support and parent
+                  engagement.
                 </p>
                 <p>
                   She has led teams, managed nursery routines and supported
-                  children across the early years. Eden is built around that same
-                  practical standard: children are known personally, routines are
-                  consistent, and parents know who to speak to.
+                  children across the early years. Eden is built around that
+                  same practical standard: children are known personally,
+                  routines are consistent, and parents know who to speak to.
                 </p>
                 <p>
                   Today, Eden is a growing nursery group with trained teams,
@@ -167,7 +182,10 @@ export default function AboutPage() {
                 key={value.title}
                 className={`service-card relative overflow-hidden rounded-[2rem] border border-charcoal/10 p-8 shadow-[0_18px_50px_rgba(43,42,38,0.06)] md:p-10 ${i % 2 === 0 ? "bg-white" : "bg-sage-soft/45"}`}
               >
-                <div className="absolute inset-x-0 top-0 h-1.5 bg-eden-green" aria-hidden="true" />
+                <div
+                  className="absolute inset-x-0 top-0 h-1.5 bg-eden-green"
+                  aria-hidden="true"
+                />
                 <span className="mb-6 grid h-10 w-10 place-items-center rounded-full border border-eden-gold/45 bg-white text-xs font-medium text-eden-green">
                   0{i + 1}
                 </span>
@@ -193,8 +211,7 @@ export default function AboutPage() {
             className="text-4xl font-light mb-6 text-charcoal"
             style={{ fontFamily: "var(--font-fraunces)" }}
           >
-            Come and{" "}
-            <span className="script text-mauve">meet us.</span>
+            Come and <span className="script text-mauve">meet us.</span>
           </h2>
           <p className="text-charcoal-light mb-10">
             Tours take about 30 minutes. Bring your child if you can — we like

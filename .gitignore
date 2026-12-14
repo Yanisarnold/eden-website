@@ -41,3 +41,10 @@ yarn-error.log*
 next-env.d.ts
 
 .vscode
+
+.env 
+.env.*
+!.env.example
+
+.set-up.md
+.NextJS_DevSecOps_AWS_Security_Learning_Guide.md

@@ -2,12 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
-  MapContainer,
-  Marker,
-  TileLayer,
-  useMap,
-} from "react-leaflet";
+import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import { BUSINESS } from "@/data/business";
 
@@ -49,7 +44,10 @@ function MapViewport({
     }
     if (!locations.length) return;
     const bounds = L.latLngBounds(
-      locations.map((location) => [location.coordinates.lat, location.coordinates.lng]),
+      locations.map((location) => [
+        location.coordinates.lat,
+        location.coordinates.lng,
+      ]),
     );
     map.fitBounds(bounds, { padding: [38, 38], maxZoom: 11 });
   }, [locations, map, selectedLocation]);
@@ -77,7 +75,9 @@ function SelectedNurseryCard({ location }: { location: MappableLocation }) {
           </svg>
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-eden-green">Selected nursery</p>
+          <p className="text-[10px] uppercase tracking-[0.2em] text-eden-green">
+            Selected nursery
+          </p>
           <h3
             className="mt-1 text-xl font-light text-charcoal"
             style={{ fontFamily: "var(--font-fraunces)" }}
@@ -85,7 +85,8 @@ function SelectedNurseryCard({ location }: { location: MappableLocation }) {
             {location.shortName}
           </h3>
           <p className="mt-1.5 text-xs leading-relaxed text-charcoal-light">
-            {location.line1}, {location.line2}, {location.city} {location.postcode}
+            {location.line1}, {location.line2}, {location.city}{" "}
+            {location.postcode}
           </p>
           <Link
             href={`/locations/${location.slug}`}
@@ -114,10 +115,14 @@ export function LocationMap() {
           className="text-4xl font-light leading-[1.05] text-charcoal sm:text-5xl md:text-6xl"
           style={{ fontFamily: "var(--font-fraunces)" }}
         >
-          Find your nearest <span className="script text-eden-green">nursery.</span>
+          Find your nearest{" "}
+          <span className="script text-eden-green">nursery.</span>
         </h1>
 
-        <div className="-mx-1 mt-6 overflow-x-auto px-1 pb-2" aria-label="Choose a nursery">
+        <div
+          className="-mx-1 mt-6 overflow-x-auto px-1 pb-2"
+          aria-label="Choose a nursery"
+        >
           <div className="flex min-w-max justify-start gap-2 sm:justify-center">
             {mappableLocations.map((location) => {
               const isSelected = location.slug === selectedLocation?.slug;
@@ -171,7 +176,10 @@ export function LocationMap() {
             <Marker
               key={location.slug}
               position={[location.coordinates.lat, location.coordinates.lng]}
-              icon={markerIcon(index + 1, location.slug === selectedLocation?.slug)}
+              icon={markerIcon(
+                index + 1,
+                location.slug === selectedLocation?.slug,
+              )}
               eventHandlers={{ click: () => setSelectedSlug(location.slug) }}
             />
           ))}
