@@ -75,3 +75,11 @@ For the current static site, CMS changes need a build-and-deploy process before 
 This ZIP excludes `.env.local`, Git history, dependencies, build output, internal agency notes, image-sourcing scripts and shared infrastructure configuration. It includes the frontend files needed to install and build. It contains no hosting or domain account transfer, backend database, saved enquiries or new licence grant.
 
 Packaging checks are recorded in `PACKAGE-CHECKS.txt`. The original repository and live website remain unchanged by this handover.
+
+
+## import folders
+
+- package.json - dependencies and scripts
+- package.lock.json - dependency versions 
+- .env.local - local env variables
+- next.config.json - next.js configuration
