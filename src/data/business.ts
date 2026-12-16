@@ -1,3 +1,5 @@
+import { Rochester } from "next/font/google";
+
 /**
  * Shared business info for Eden Childcare Group.
  * Single source of truth — edit here, updates everywhere.
@@ -7,6 +9,12 @@
  *   - Lambeth Family Information Directory listing 12317
  *   - Founder's Childcare.co.uk childminder profile (Croydon CR0)
  */
+export type Service = {
+  title: string;
+  age: string;
+  summary: string;
+  ageOverrides?: Partial<Record<string, string>>;
+}
 
 export const LOCATION_SERVICES = {
   toddlers: {
@@ -14,6 +22,7 @@ export const LOCATION_SERVICES = {
     age: "15 months-3 years",
     summary:
       "Active toddler care with language-rich play, early independence, creative activities and calm daily rhythms.",
+    ageOverrides: { Streatham : "6 months-3 years" }
   },
   preschool: {
     title: "Pre-school",
@@ -27,7 +36,7 @@ export const LOCATION_SERVICES = {
     summary:
       "A welcoming place to play and unwind after school. Ask our team about school pick-up and drop-off, availability and arrangements.",
   },
-} as const;
+} as const satisfies Record<string, Service>;
 
 type LocationServiceKey = keyof typeof LOCATION_SERVICES;
 // activities data
@@ -115,6 +124,12 @@ export const BUSINESS = {
     international: "+447861763780",
     waUrl: "https://wa.me/447861763780",
     telUrl: "tel:+447861763780",
+    officeNo: {
+      Streatham: "",
+      Rochester: "01634 982123",
+      Croydon: "",
+      Tunbridge: ""
+    }
   },
   email: "admin@edenchildcaregroup.co.uk",
   admissionsEmail: "admin@edenchildcaregroup.co.uk",

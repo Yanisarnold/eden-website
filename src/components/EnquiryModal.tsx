@@ -22,7 +22,7 @@ type EnquiryButtonProps = {
 type Step = 1 | 2 | 3;
 
 const roomInterests = [
-  "Toddlers (15 months-3 years)",
+  "Toddlers (6 months-3 years)",
   "Pre-school (3-4 years)",
   "Not sure - help me choose",
 ];

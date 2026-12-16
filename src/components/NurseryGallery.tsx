@@ -5,11 +5,7 @@ import { useRef, useState } from "react";
 import { BUSINESS } from "@/data/business";
 import { NurseryPhoto } from "@/data/nursery-media";
 import { EnquiryButton } from "./EnquiryModal";
-export function NurseryGallery({
-  allphotos,
-}: {
-  allphotos: Record<string, NurseryPhoto[]>;
-}) {
+export function NurseryGallery({allphotos}: {allphotos: Record<string, NurseryPhoto[]>}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [slug, setSlug] = useState("croydon");
   const selected = BUSINESS.locations.find((item) => item.slug === slug)!;
