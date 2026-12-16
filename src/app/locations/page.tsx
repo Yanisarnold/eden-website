@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BUSINESS, roadNameWithoutNumber, whatsappLink } from "@/data/business";
-import { NURSERY_PHOTOS } from "@/data/nursery-media";
 import { LocationMapClient } from "@/components/LocationMapClient";
 import { EnquiryButton } from "@/components/EnquiryModal";
 import { FeeButton } from "@/components/FeeButton";

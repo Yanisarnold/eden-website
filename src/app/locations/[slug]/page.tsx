@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { BUSINESS, LOCATION_SERVICES, openStreetMapEmbedUrl, roadNameWithoutNumber, whatsappLink } from "@/data/business";
+import { BUSINESS, LOCATION_SERVICES, openStreetMapEmbedUrl, roadNameWithoutNumber, whatsappLink, type Service } from "@/data/business";
 import { ActivityCards } from "@/components/ActivityCards";
-import { NURSERY_PHOTOS } from "@/data/nursery-media";
 
 import { EnquiryButton } from "@/components/EnquiryModal";
 import { getNurseryPhotos } from "@/sanity/lib/nursery-photos";
-const photos = await getNurseryPhotos();
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -37,6 +35,9 @@ export default async function LocationPage({ params }: PageProps) {
   const location = BUSINESS.locations.find((item) => item.slug === slug);
   if (!location) notFound();
 
+  const photos = await getNurseryPhotos();
+  const heroPhoto = photos[slug]?.[0];
+
   const locationWhatsApp = whatsappLink(
     `Hi Philomena, I found Eden Childcare online - could I ask about ${location.shortName} availability and book a tour?`,
   );
@@ -61,7 +62,7 @@ export default async function LocationPage({ params }: PageProps) {
     <>
       <section className="relative isolate overflow-hidden border-b border-charcoal/10 bg-ivory pb-16 pt-20 md:pb-24 md:pt-32">
         <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-          {NURSERY_PHOTOS[slug][0] && <Image src={photos[slug][0].src} alt="" fill sizes="100vw" className="object-cover opacity-80" />}
+          {heroPhoto && <Image src={heroPhoto.src} alt="" fill sizes="100vw" className="object-cover opacity-80" />}
           <div className="absolute inset-0 bg-gradient-to-b from-ivory/85 via-ivory/78 to-ivory" />
         </div>
         <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-end gap-10 px-6 lg:grid-cols-12">
@@ -91,7 +92,7 @@ export default async function LocationPage({ params }: PageProps) {
               {location.overview}
             </p>
           </div>
-{/* nursery page card  */}
+          {/* nursery page card */}
           <div className="rounded-[2rem] border border-charcoal/10 border-t-4 border-t-eden-gold bg-white/95 p-7 shadow-[0_22px_60px_rgba(43,42,38,0.10)] backdrop-blur-sm md:p-8 lg:col-span-5">
             <p className="text-[10px] tracking-[0.3em] uppercase text-mauve-dark mb-4">
               {location.comingSoon ? "Register your interest" : "Visit this nursery"}
@@ -197,7 +198,6 @@ export default async function LocationPage({ params }: PageProps) {
         </div>
       </section>
 
-
       <section className="border-b border-charcoal/10 bg-white py-20 md:py-24">
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mb-10">
@@ -216,40 +216,44 @@ export default async function LocationPage({ params }: PageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {locationServices.map((service, index) => (
-              <article key={service.title} className="relative flex flex-col overflow-hidden rounded-[2rem] border border-eden-green/15 bg-white p-7 shadow-[0_18px_50px_rgba(43,42,38,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(64,93,37,0.12)] md:p-8">
-                <div className="absolute inset-x-0 top-0 h-1.5 bg-eden-green" aria-hidden="true" />
-                <div className="mb-6 flex items-center justify-between gap-4">
-                  <p className="rounded-full bg-sage-soft px-4 py-2 text-[10px] uppercase tracking-[0.26em] text-mauve-dark">
-                    {service.age}
+            {locationServices.map((service, index) => {
+              const { ageOverrides }: Service = service;
+              const age = ageOverrides?.[location.shortName] ?? service.age;
+
+              return (
+                <article key={service.title} className="relative flex flex-col overflow-hidden rounded-[2rem] border border-eden-green/15 bg-white p-7 shadow-[0_18px_50px_rgba(43,42,38,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(64,93,37,0.12)] md:p-8">
+                  <div className="absolute inset-x-0 top-0 h-1.5 bg-eden-green" aria-hidden="true" />
+                  <div className="mb-6 flex items-center justify-between gap-4">
+                    <p className="rounded-full bg-sage-soft px-4 py-2 text-[10px] uppercase tracking-[0.26em] text-mauve-dark">
+                      {age}
+                    </p>
+                    <span className="grid h-10 w-10 flex-none place-items-center rounded-full border border-eden-gold/45 bg-surface-warm text-xs font-medium text-eden-green" aria-hidden="true">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <h3
+                    className="mb-3 text-3xl font-light text-charcoal"
+                    style={{ fontFamily: "var(--font-fraunces)" }}
+                  >
+                    {service.title}
+                  </h3>
+                  <p className="mb-8 text-sm leading-relaxed text-charcoal-light">
+                    {service.summary}
                   </p>
-                  <span className="grid h-10 w-10 flex-none place-items-center rounded-full border border-eden-gold/45 bg-surface-warm text-xs font-medium text-eden-green" aria-hidden="true">
-                    0{index + 1}
-                  </span>
-                </div>
-                <h3
-                  className="mb-3 text-3xl font-light text-charcoal"
-                  style={{ fontFamily: "var(--font-fraunces)" }}
-                >
-                  {service.title}
-                </h3>
-                <p className="mb-8 text-sm leading-relaxed text-charcoal-light">
-                  {service.summary}
-                </p>
-                <EnquiryButton
-                  intent={`Enquiry about ${service.title}`}
-                  location={location.shortName}
-                  className="mt-auto inline-flex items-center justify-between gap-4 rounded-full bg-eden-green px-6 py-4 text-left text-[11px] font-medium uppercase tracking-[0.16em] text-white transition hover:bg-sage-dark"
-                >
-                  <span>Enquire about {service.title}</span>
-                  <span aria-hidden="true">→</span>
-                </EnquiryButton>
-              </article>
-            ))}
+                  <EnquiryButton
+                    intent={`Enquiry about ${service.title}`}
+                    location={location.shortName}
+                    className="mt-auto inline-flex items-center justify-between gap-4 rounded-full bg-eden-green px-6 py-4 text-left text-[11px] font-medium uppercase tracking-[0.16em] text-white transition hover:bg-sage-dark"
+                  >
+                    <span>Enquire about {service.title}</span>
+                    <span aria-hidden="true">→</span>
+                  </EnquiryButton>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
-
 
       <section className="border-b border-charcoal/10 bg-surface-warm py-20 md:py-24">
         <div className="max-w-6xl mx-auto px-6">
