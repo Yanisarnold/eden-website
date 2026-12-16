@@ -1,0 +1,17 @@
+.hours {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #6b6661;
+}
+.hours svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke: #405d25;
+  fill: none;
+}

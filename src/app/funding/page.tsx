@@ -37,7 +37,13 @@ export default function FundingPage() {
     <>
       <PageHero
         eyebrow="Government Funding"
-        title={<>Funded childcare,<br /><span className="script text-eden-green">made simple.</span></>}
+        title={
+          <>
+            Funded childcare,
+            <br />
+            <span className="script text-eden-green">made simple.</span>
+          </>
+        }
         description="Answer two quick questions for a useful starting point, then confirm your entitlement through the official GOV.UK service."
         image={IMAGES.roomToddlers}
         action={{ href: "/contact", label: "Ask about funding" }}
@@ -56,8 +62,9 @@ export default function FundingPage() {
               See what your family may be able to claim.
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-charcoal-light md:text-base">
-              This gives a likely starting point only. The official calculator checks the income,
-              residence, benefits and family details that cannot be covered in two questions.
+              This gives a likely starting point only. The official calculator
+              checks the income, residence, benefits and family details that
+              cannot be covered in two questions.
             </p>
           </div>
 
@@ -66,7 +73,9 @@ export default function FundingPage() {
           <div className="mt-16 md:mt-20">
             <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="text-xs uppercase tracking-[0.4em] text-eden-green">Official guidance</p>
+                <p className="text-xs uppercase tracking-[0.4em] text-eden-green">
+                  Official guidance
+                </p>
                 <h2
                   className="mt-3 text-3xl font-light text-charcoal md:text-4xl"
                   style={{ fontFamily: "var(--font-fraunces)" }}
@@ -97,7 +106,9 @@ export default function FundingPage() {
                   <h3 className="mt-7 text-2xl font-light leading-tight text-charcoal">
                     {guide.title}
                   </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-charcoal-light">{guide.body}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-charcoal-light">
+                    {guide.body}
+                  </p>
                   <span className="mt-auto pt-7 text-xs font-medium uppercase tracking-[0.18em] text-eden-green">
                     Read on GOV.UK <span aria-hidden="true">↗</span>
                   </span>
@@ -124,10 +135,10 @@ export default function FundingPage() {
           </div>
           <div className="space-y-5 text-charcoal-light leading-relaxed">
             <p>
-              Tell us your child&apos;s age, the days you need and your situation. We
-              will talk you through which funded hours and schemes you are likely to
-              qualify for, and how they combine — so you know your real costs before
-              you decide.
+              Tell us your child&apos;s age, the days you need and your
+              situation. We will talk you through which funded hours and schemes
+              you are likely to qualify for, and how they combine — so you know
+              your real costs before you decide.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <EnquiryButton

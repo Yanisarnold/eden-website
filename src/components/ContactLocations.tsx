@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { BUSINESS, openStreetMapEmbedUrl, roadNameWithoutNumber } from "@/data/business";
+import {
+  BUSINESS,
+  openStreetMapEmbedUrl,
+  roadNameWithoutNumber,
+} from "@/data/business";
 import { EnquiryButton } from "@/components/EnquiryModal";
 
 export function ContactLocations() {
@@ -29,13 +33,20 @@ export function ContactLocations() {
                   : "border-charcoal/10 bg-white text-charcoal hover:border-eden-green/45 hover:bg-sage-soft/45"
               }`}
             >
-              <span className={`block text-[10px] uppercase tracking-[0.28em] ${isSelected ? "text-white/75" : "text-eden-green"}`}>
+              <span
+                className={`block text-[10px] uppercase tracking-[0.28em] ${isSelected ? "text-white/75" : "text-eden-green"}`}
+              >
                 Eden nursery
               </span>
-              <span className="mt-2 block text-xl font-light" style={{ fontFamily: "var(--font-fraunces)" }}>
+              <span
+                className="mt-2 block text-xl font-light"
+                style={{ fontFamily: "var(--font-fraunces)" }}
+              >
                 {location.shortName}
               </span>
-              <span className={`mt-1 block text-xs ${isSelected ? "text-white/80" : "text-charcoal-light"}`}>
+              <span
+                className={`mt-1 block text-xs ${isSelected ? "text-white/80" : "text-charcoal-light"}`}
+              >
                 {location.region}
               </span>
             </button>
@@ -45,21 +56,31 @@ export function ContactLocations() {
 
       <div className="mt-6 grid overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-white shadow-[0_18px_50px_rgba(64,93,37,0.08)] lg:grid-cols-5">
         <div className="flex flex-col p-7 md:p-9 lg:col-span-2">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-eden-green">Selected nursery</p>
-          <h2 className="mt-3 text-3xl font-light text-charcoal" style={{ fontFamily: "var(--font-fraunces)" }}>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-eden-green">
+            Selected nursery
+          </p>
+          <h2
+            className="mt-3 text-3xl font-light text-charcoal"
+            style={{ fontFamily: "var(--font-fraunces)" }}
+          >
             Eden Childcare {selected.shortName}
           </h2>
           <address className="mt-5 not-italic text-sm leading-relaxed text-charcoal-light">
-            <span className="block">{roadNameWithoutNumber(selected.line1)}</span>
+            <span className="block">
+              {roadNameWithoutNumber(selected.line1)}
+            </span>
             <span className="block">{selected.line2}</span>
             <span className="block">{selected.city}</span>
             <span className="block">{selected.postcode}</span>
           </address>
-          <a href={phone.telUrl} className="mt-4 text-sm text-eden-green underline decoration-eden-gold/70 underline-offset-4 hover:text-sage-dark">
+          <a
+            href={phone.telUrl}
+            className="mt-4 text-sm text-eden-green underline decoration-eden-gold/70 underline-offset-4 hover:text-sage-dark"
+          >
             {phone.display}
           </a>
           <p className="mt-3 text-sm leading-relaxed text-charcoal-light">
-            Opening hours: {selected.hours}
+            Opening hours: {selected.hours.replace(/^open\s+/i, "")}
           </p>
           <div className="mt-auto flex flex-col gap-3 pt-7 sm:flex-row lg:flex-col">
             <EnquiryButton
@@ -69,7 +90,12 @@ export function ContactLocations() {
             >
               Enquire about this nursery
             </EnquiryButton>
-            <a href={selected.mapsUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-eden-green/20 bg-sage-soft/70 px-6 py-3.5 text-center text-xs font-medium uppercase tracking-[0.18em] text-eden-green transition hover:border-eden-green/40 hover:bg-sage-soft">
+            <a
+              href={selected.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-eden-green/20 bg-sage-soft/70 px-6 py-3.5 text-center text-xs font-medium uppercase tracking-[0.18em] text-eden-green transition hover:border-eden-green/40 hover:bg-sage-soft"
+            >
               Open in maps
             </a>
           </div>

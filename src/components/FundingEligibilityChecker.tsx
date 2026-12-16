@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 
-type AgeBand = "under-nine-months" | "nine-months-to-two" | "two" | "three-to-four";
+type AgeBand =
+  "under-nine-months" | "nine-months-to-two" | "two" | "three-to-four";
 type WorkingStatus = "yes" | "no" | "unsure";
 
 const ageOptions: { value: AgeBand; label: string }[] = [
@@ -12,23 +13,24 @@ const ageOptions: { value: AgeBand; label: string }[] = [
   { value: "three-to-four", label: "3 or 4 years old" },
 ];
 
-const workingOptions: { value: WorkingStatus; label: string; hint: string }[] = [
-  {
-    value: "yes",
-    label: "Yes",
-    hint: "I am working, and my partner is working if I have one.",
-  },
-  {
-    value: "no",
-    label: "No",
-    hint: "I am not currently working, or one of us is not working.",
-  },
-  {
-    value: "unsure",
-    label: "Not sure",
-    hint: "Our work, leave, benefits or income situation is more complicated.",
-  },
-];
+const workingOptions: { value: WorkingStatus; label: string; hint: string }[] =
+  [
+    {
+      value: "yes",
+      label: "Yes",
+      hint: "I am working, and my partner is working if I have one.",
+    },
+    {
+      value: "no",
+      label: "No",
+      hint: "I am not currently working, or one of us is not working.",
+    },
+    {
+      value: "unsure",
+      label: "Not sure",
+      hint: "Our work, leave, benefits or income situation is more complicated.",
+    },
+  ];
 
 function getResult(age: AgeBand, working: WorkingStatus) {
   if (working === "unsure") {
@@ -155,7 +157,9 @@ export function FundingEligibilityChecker() {
                     onChange={() => setWorking(option.value)}
                     className="sr-only"
                   />
-                  <span className="block text-sm font-medium text-charcoal">{option.label}</span>
+                  <span className="block text-sm font-medium text-charcoal">
+                    {option.label}
+                  </span>
                   <span className="mt-1 block text-xs leading-relaxed text-charcoal-light">
                     {option.hint}
                   </span>
@@ -178,7 +182,9 @@ export function FundingEligibilityChecker() {
                 >
                   {result.title}
                 </h3>
-                <p className="mt-5 text-sm leading-relaxed text-white/85">{result.body}</p>
+                <p className="mt-5 text-sm leading-relaxed text-white/85">
+                  {result.body}
+                </p>
               </div>
               <div className="mt-8">
                 <a
@@ -190,19 +196,26 @@ export function FundingEligibilityChecker() {
                   Confirm on GOV.UK
                 </a>
                 <p className="mt-4 text-xs leading-relaxed text-white/70">
-                  This quick check is a guide, not an eligibility decision. Income, leave,
-                  benefits, residence and your child&apos;s circumstances can change the result.
+                  This quick check is a guide, not an eligibility decision.
+                  Income, leave, benefits, residence and your child&apos;s
+                  circumstances can change the result.
                 </p>
               </div>
             </div>
           ) : (
             <div className="flex w-full flex-col items-center justify-center rounded-[1.5rem] border border-dashed border-charcoal/15 bg-white px-6 py-12 text-center">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-sage-soft text-xl text-eden-green" aria-hidden="true">
+              <span
+                className="grid h-12 w-12 place-items-center rounded-full bg-sage-soft text-xl text-eden-green"
+                aria-hidden="true"
+              >
                 ?
               </span>
-              <h3 className="mt-5 text-xl font-medium text-charcoal">Your result will appear here</h3>
+              <h3 className="mt-5 text-xl font-medium text-charcoal">
+                Your result will appear here
+              </h3>
               <p className="mt-2 max-w-sm text-sm leading-relaxed text-charcoal-light">
-                Answer both questions for a likely starting point, then confirm it using the official GOV.UK calculator.
+                Answer both questions for a likely starting point, then confirm
+                it using the official GOV.UK calculator.
               </p>
             </div>
           )}
