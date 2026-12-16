@@ -20,7 +20,6 @@ export function NurserCard() {
           "tags" in location && Array.isArray(location.tags)
             ? (location.tags as string[])
             : [];
-        const inspectionResult = false;
         return (
           <article
             key={location.shortName}
