@@ -58,7 +58,13 @@ export default function ProgrammesPage() {
     <>
       <PageHero
         eyebrow="Our Programmes"
-        title={<>Two rooms.<br /><span className="script text-eden-green">One philosophy.</span></>}
+        title={
+          <>
+            Two rooms.
+            <br />
+            <span className="script text-eden-green">One philosophy.</span>
+          </>
+        }
         description="From 15 months to 4 years, every age has its own space, its own rhythm, and its own key-worker team — built around the way children learn at that stage."
         image={IMAGES.roomPreschool}
         action={{ href: "/contact", label: "Book a tour" }}
@@ -148,7 +154,10 @@ export default function ProgrammesPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3 max-w-3xl mx-auto">
             {BUSINESS.funding.map((f) => (
-              <div key={f} className="flex items-center gap-3 text-sm text-charcoal">
+              <div
+                key={f}
+                className="flex items-center gap-3 text-sm text-charcoal"
+              >
                 <span className="w-1.5 h-1.5 rounded-full bg-mauve flex-shrink-0" />
                 {f}
               </div>
@@ -175,13 +184,12 @@ export default function ProgrammesPage() {
             className="text-4xl font-light mb-6 text-charcoal"
             style={{ fontFamily: "var(--font-fraunces)" }}
           >
-            Want to see{" "}
-            <span className="script text-mauve">the rooms?</span>
+            Want to see <span className="script text-mauve">the rooms?</span>
           </h2>
           <p className="text-charcoal-light mb-10">
             Tours are 30 minutes. Bring your child if you can — they&apos;ll
-            tell you everything you need to know within five minutes of being
-            in the door.
+            tell you everything you need to know within five minutes of being in
+            the door.
           </p>
           <EnquiryButton
             intent="Book a tour"

@@ -13,7 +13,14 @@ type PageHeroProps = {
   children?: ReactNode;
 };
 
-export function PageHero({ eyebrow, title, description, image, action, children }: PageHeroProps) {
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  image,
+  action,
+  children,
+}: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden border-b border-charcoal/10 bg-white">
       <div className="absolute inset-0 -z-10" aria-hidden="true">
@@ -29,14 +36,18 @@ export function PageHero({ eyebrow, title, description, image, action, children 
       </div>
 
       <div className="mx-auto max-w-5xl px-6 pb-20 pt-28 text-center md:pb-28 md:pt-40">
-        <p className="mb-6 text-xs tracking-[0.4em] uppercase text-eden-green">{eyebrow}</p>
+        <p className="mb-6 text-xs tracking-[0.4em] uppercase text-eden-green">
+          {eyebrow}
+        </p>
         <h1
           className="text-5xl font-light leading-tight text-charcoal md:text-7xl"
           style={{ fontFamily: "var(--font-fraunces)" }}
         >
           {title}
         </h1>
-        <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-charcoal-light">{description}</p>
+        <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-charcoal-light">
+          {description}
+        </p>
         {(children || action) && (
           <div className="mt-10 flex flex-col items-center gap-4">
             {children}
