@@ -55,7 +55,7 @@ export function PhotoCarousel({
             />
           </div>
         ))}
-      </div>
+      </div>.
 
       {children}
 
