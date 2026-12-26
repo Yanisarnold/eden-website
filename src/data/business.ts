@@ -39,6 +39,13 @@ export const LOCATION_SERVICES = {
 } as const satisfies Record<string, Service>;
 
 type LocationServiceKey = keyof typeof LOCATION_SERVICES;
+
+export type LocationAvailability = {
+  label: string;
+  headline: string;
+  note?: string;
+};
+
 // activities data
 export const ACTIVITY_CARDS = [
   {
