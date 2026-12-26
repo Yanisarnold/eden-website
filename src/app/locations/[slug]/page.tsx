@@ -2,7 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { BUSINESS, LOCATION_SERVICES, openStreetMapEmbedUrl, roadNameWithoutNumber, whatsappLink, type Service } from "@/data/business";
+import {
+  BUSINESS,
+  LOCATION_SERVICES,
+  openStreetMapEmbedUrl,
+  roadNameWithoutNumber,
+  whatsappLink,
+  type LocationAvailability,
+  type Service,
+} from "@/data/business";
 import { ActivityCards } from "@/components/ActivityCards";
 
 import { EnquiryButton } from "@/components/EnquiryModal";
@@ -35,6 +43,7 @@ export default async function LocationPage({ params }: PageProps) {
   const location = BUSINESS.locations.find((item) => item.slug === slug);
   if (!location) notFound();
 
+  const availability: LocationAvailability = location.availability;
   const photos = await getNurseryPhotos();
   const heroPhoto = photos[slug]?.[0];
 
@@ -49,7 +58,7 @@ export default async function LocationPage({ params }: PageProps) {
   const locationFacts = [
     `Area: ${location.localArea}`,
     `Rooms: ${roomNames}`,
-    `Availability: ${location.availability.headline}`,
+    `Availability: ${availability.headline}`,
     ...("hours" in location ? [`Opening hours: ${location.hours}`] : []),
   ];
   const visitSteps = [
@@ -98,9 +107,11 @@ export default async function LocationPage({ params }: PageProps) {
               {location.comingSoon ? "Register your interest" : "Visit this nursery"}
             </p>
             {location.comingSoon ? (
-              <p className="text-charcoal-light leading-relaxed mb-6">
-                {location.availability.note}
-              </p>
+              availability.note && (
+                <p className="text-charcoal-light leading-relaxed mb-6">
+                  {availability.note}
+                </p>
+              )
             ) : (
               <address className="not-italic text-charcoal leading-relaxed mb-6">
                 <span className="block font-medium">Eden Childcare {location.shortName}</span>
@@ -117,14 +128,16 @@ export default async function LocationPage({ params }: PageProps) {
             {!location.comingSoon && (
               <div className="mb-6 rounded-[1.75rem] border border-mauve/15 bg-mauve-soft/60 p-5">
                 <p className="text-[10px] tracking-[0.28em] uppercase text-mauve-dark mb-2">
-                  {location.availability.label}
+                  {availability.label}
                 </p>
                 <p className="text-lg font-light text-charcoal" style={{ fontFamily: "var(--font-fraunces)" }}>
-                  {location.availability.headline}
+                  {availability.headline}
                 </p>
-                <p className="mt-2 text-sm text-charcoal-light leading-relaxed">
-                  {location.availability.note}
-                </p>
+                {availability.note && (
+                  <p className="mt-2 text-sm text-charcoal-light leading-relaxed">
+                    {availability.note}
+                  </p>
+                )}
               </div>
             )}
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
