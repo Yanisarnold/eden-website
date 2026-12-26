@@ -77,7 +77,7 @@ export default async function LocationPage({ params }: PageProps) {
         <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-end gap-10 px-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-xs tracking-[0.4em] uppercase text-mauve-dark mb-6">
-              {location.comingSoon ? "Eden — new nursery" : `Eden ${location.shortName}`}
+              {location.comingSoon ? "Eden — new nursery" : `Eden`}
             </p>
             <h1
               className="text-5xl md:text-7xl font-light leading-tight text-charcoal"
