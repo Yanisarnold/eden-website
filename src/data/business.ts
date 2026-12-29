@@ -1,4 +1,3 @@
-import { Rochester } from "next/font/google";
 
 /**
  * Shared business info forEden Childcare.
