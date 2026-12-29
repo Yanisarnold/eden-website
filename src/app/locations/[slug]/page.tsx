@@ -44,7 +44,7 @@ export default async function LocationPage({ params }: PageProps) {
       <LocationHero location={location} heroPhoto={gallery[0]} />
 
       {gallery.length > 1 && (
-        <section className="bg-white pt-16">
+        <section className="bg-white py-16">
           <div className="mx-auto max-w-6xl px-6">
             <GallerySlideshow slides={gallery} />
           </div>
