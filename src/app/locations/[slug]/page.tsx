@@ -17,7 +17,9 @@ export function generateStaticParams() {
   return BUSINESS.locations.map((location) => ({ slug: location.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const location = BUSINESS.locations.find((item) => item.slug === slug);
   if (!location) return {};

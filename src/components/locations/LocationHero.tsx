@@ -11,9 +11,18 @@ export function LocationHero({
 }) {
   return (
     <section className="relative isolate overflow-hidden border-b border-charcoal/10 bg-ivory pb-16 pt-20 md:pb-24 md:pt-32">
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        aria-hidden="true"
+      >
         {heroPhoto && (
-          <Image src={heroPhoto.src} alt="" fill sizes="100vw" className="object-cover opacity-80" />
+          <Image
+            src={heroPhoto.src}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-80"
+          />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-ivory/85 via-ivory/78 to-ivory" />
       </div>

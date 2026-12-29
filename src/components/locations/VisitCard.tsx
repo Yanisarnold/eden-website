@@ -21,12 +21,18 @@ export function VisitCard({ location }: { location: LocationData }) {
 
       {location.comingSoon ? (
         availability.note && (
-          <p className="text-charcoal-light leading-relaxed mb-6">{availability.note}</p>
+          <p className="text-charcoal-light leading-relaxed mb-6">
+            {availability.note}
+          </p>
         )
       ) : (
         <address className="not-italic text-charcoal leading-relaxed mb-6">
-          <span className="block font-medium">Eden Childcare {location.shortName}</span>
-          <span className="block text-charcoal-light">{roadNameWithoutNumber(location.line1)}</span>
+          <span className="block font-medium">
+            Eden Childcare {location.shortName}
+          </span>
+          <span className="block text-charcoal-light">
+            {roadNameWithoutNumber(location.line1)}
+          </span>
           <span className="block text-charcoal-light">{location.line2}</span>
           <span className="block text-charcoal-light">{location.city}</span>
           <span className="block text-charcoal-light">{location.postcode}</span>
@@ -54,7 +60,9 @@ export function VisitCard({ location }: { location: LocationData }) {
             {availability.headline}
           </p>
           {availability.note && (
-            <p className="mt-2 text-sm text-charcoal-light leading-relaxed">{availability.note}</p>
+            <p className="mt-2 text-sm text-charcoal-light leading-relaxed">
+              {availability.note}
+            </p>
           )}
         </div>
       )}

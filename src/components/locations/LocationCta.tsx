@@ -11,7 +11,9 @@ export function LocationCta({ location }: { location: LocationData }) {
         {/* Left: next step */}
         <div className="flex flex-col justify-between rounded-[2rem] bg-eden-green p-8 text-white shadow-[0_22px_60px_rgba(64,93,37,0.18)] md:p-10 lg:col-span-2">
           <div>
-            <p className="mb-5 text-xs uppercase tracking-[0.4em] text-white/70">Next Step</p>
+            <p className="mb-5 text-xs uppercase tracking-[0.4em] text-white/70">
+              Next Step
+            </p>
             <h2
               className="mb-5 text-4xl font-light text-white"
               style={{ fontFamily: "var(--font-fraunces)" }}
@@ -31,7 +33,9 @@ export function LocationCta({ location }: { location: LocationData }) {
             location={location.shortName}
             className="mt-8 rounded-full bg-white px-8 py-4 text-center text-xs font-medium uppercase tracking-[0.22em] text-eden-green transition hover:bg-surface-warm"
           >
-            {location.comingSoon ? "Register your interest" : `Enquire about ${location.shortName}`}
+            {location.comingSoon
+              ? "Register your interest"
+              : `Enquire about ${location.shortName}`}
           </EnquiryButton>
         </div>
 
@@ -39,8 +43,8 @@ export function LocationCta({ location }: { location: LocationData }) {
         {location.comingSoon ? (
           <div className="flex min-h-[360px] items-center justify-center rounded-[2rem] border border-eden-green/15 bg-sage-soft/55 p-8 text-center lg:col-span-3">
             <p className="text-charcoal-light leading-relaxed">
-              The exact location for our new nursery will be announced soon. Register your interest
-              to hear first.
+              The exact location for our new nursery will be announced soon.
+              Register your interest to hear first.
             </p>
           </div>
         ) : (

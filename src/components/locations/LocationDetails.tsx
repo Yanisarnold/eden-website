@@ -25,7 +25,9 @@ export function LocationDetails({ location }: { location: LocationData }) {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-6 lg:grid-cols-2">
         {/* Left: at a glance */}
         <div className="rounded-[2rem] border border-charcoal/10 bg-white p-7 shadow-[0_18px_50px_rgba(43,42,38,0.06)] md:p-9">
-          <p className="mb-5 text-xs uppercase tracking-[0.4em] text-mauve-dark">Nursery details</p>
+          <p className="mb-5 text-xs uppercase tracking-[0.4em] text-mauve-dark">
+            Nursery details
+          </p>
           <h2
             className="mb-8 text-4xl font-light text-charcoal md:text-5xl"
             style={{ fontFamily: "var(--font-fraunces)" }}
@@ -55,7 +57,9 @@ export function LocationDetails({ location }: { location: LocationData }) {
 
         {/* Right: plan your visit */}
         <div className="rounded-[2rem] bg-eden-green p-7 text-white shadow-[0_22px_60px_rgba(64,93,37,0.18)] md:p-9">
-          <p className="mb-5 text-xs uppercase tracking-[0.4em] text-white/70">Plan your visit</p>
+          <p className="mb-5 text-xs uppercase tracking-[0.4em] text-white/70">
+            Plan your visit
+          </p>
           <h2
             className="mb-8 text-4xl font-light text-white md:text-5xl"
             style={{ fontFamily: "var(--font-fraunces)" }}
@@ -65,7 +69,10 @@ export function LocationDetails({ location }: { location: LocationData }) {
           <div className="divide-y divide-white/20">
             {visitSteps.map((item) => (
               <div key={item} className="flex gap-4 py-4 first:pt-0 last:pb-0">
-                <span className="mt-2 h-2 w-2 flex-none rounded-full bg-eden-gold" aria-hidden="true" />
+                <span
+                  className="mt-2 h-2 w-2 flex-none rounded-full bg-eden-gold"
+                  aria-hidden="true"
+                />
                 <p className="leading-relaxed text-white/85">{item}</p>
               </div>
             ))}

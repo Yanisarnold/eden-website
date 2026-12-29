@@ -16,8 +16,8 @@ export function LocationActivities({ location }: { location: LocationData }) {
             Play, learning and daily rhythm.
           </h2>
           <p className="text-charcoal-light leading-relaxed">
-            These activities are available across Eden nurseries, with the team adapting each day to
-            the children&apos;s age, room and needs.
+            These activities are available across Eden nurseries, with the team
+            adapting each day to the children&apos;s age, room and needs.
           </p>
         </div>
 
