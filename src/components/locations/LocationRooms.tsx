@@ -1,5 +1,5 @@
 import { LOCATION_SERVICES, type Service } from "@/data/business";
-import { EnquiryButton } from "@/components/EnquiryModal";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
 import { getNurseryLabel, type LocationData } from "./location-utils";
 
 export function LocationRooms({ location }: { location: LocationData }) {

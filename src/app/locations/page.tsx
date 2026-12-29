@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { whatsappLink } from "@/data/business";
-import { LocationMapClient } from "@/components/LocationMapClient";
-import { EnquiryButton } from "@/components/EnquiryModal";
-import { NurserCard } from "@/components/NurseryCards";
+import { LocationMapClient } from "@/components/map/LocationMapClient";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
+import { NurserCard } from "@/components/cards/NurseryCards";
 
 export const metadata: Metadata = {
   title: "Our Nurseries |Eden Childcare",

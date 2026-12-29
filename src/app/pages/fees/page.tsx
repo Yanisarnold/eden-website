@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BUSINESS } from "@/data/business";
 import { IMAGES } from "@/data/images";
-import { PageHero } from "@/components/PageHero";
-import { FeeButton } from "@/components/FeeButton";
+import { PageHero } from "@/components/home/PageHero";
+import { FeeButton } from "@/components/button/FeeButton";
 
 export const metadata: Metadata = {
   title: "Fees | Eden Childcare",

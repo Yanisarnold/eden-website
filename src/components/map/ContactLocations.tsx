@@ -6,7 +6,7 @@ import {
   openStreetMapEmbedUrl,
   roadNameWithoutNumber,
 } from "@/data/business";
-import { EnquiryButton } from "@/components/EnquiryModal";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
 
 export function ContactLocations() {
   const [selectedSlug, setSelectedSlug] = useState("streatham");

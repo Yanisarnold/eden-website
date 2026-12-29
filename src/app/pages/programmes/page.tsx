@@ -1,7 +1,7 @@
 import { IMAGES, sized, type CuratedImage } from "@/data/images";
 import { BUSINESS } from "@/data/business";
-import { PageHero } from "@/components/PageHero";
-import { EnquiryButton } from "@/components/EnquiryModal";
+import { PageHero } from "@/components/home/PageHero";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
 
 interface Programme {
   title: string;

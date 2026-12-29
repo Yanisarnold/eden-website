@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BUSINESS } from "@/data/business";
 import { getNurseryPhotos } from "@/sanity/lib/nursery-photos";
-import { GallerySlideshow } from "@/components/GallerySlideShows";
+import { GallerySlideshow } from "@/components/home/GallerySlideShows";
 import { LocationHero } from "@/components/locations/LocationHero";
 import { LocationDetails } from "@/components/locations/LocationDetails";
 import { LocationRooms } from "@/components/locations/LocationRooms";

@@ -1,5 +1,5 @@
 import { openStreetMapEmbedUrl } from "@/data/business";
-import { EnquiryButton } from "@/components/EnquiryModal";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
 import type { LocationData } from "./location-utils";
 
 export function LocationCta({ location }: { location: LocationData }) {

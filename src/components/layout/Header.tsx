@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
-import { EnquiryButton } from "./EnquiryModal";
+import { EnquiryButton } from "./../admission/EnquiryModal";
 import { BUSINESS, roadNameWithoutNumber, whatsappLink } from "@/data/business";
 
 const aboutLinks = [

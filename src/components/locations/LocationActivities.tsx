@@ -1,4 +1,4 @@
-import { ActivityCards } from "@/components/ActivityCards";
+import { ActivityCards } from "@/components/cards/ActivityCards";
 import { getNurseryLabel, type LocationData } from "./location-utils";
 
 export function LocationActivities({ location }: { location: LocationData }) {

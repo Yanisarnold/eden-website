@@ -1,8 +1,8 @@
 import { IMAGES, sized } from "@/data/images";
 import { BUSINESS } from "@/data/business";
-import { PageHero } from "@/components/PageHero";
-import { EnquiryButton } from "@/components/EnquiryModal";
-import { TeamButton } from "@/components/TeamModal";
+import { PageHero } from "@/components/home/PageHero";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
+import { TeamButton } from "@/components/layout/TeamModal";
 
 const values = [
   {

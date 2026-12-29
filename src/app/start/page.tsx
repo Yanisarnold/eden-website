@@ -1,5 +1,5 @@
 import { IMAGES } from "@/data/images";
-import { PageHero } from "@/components/PageHero";
+import { PageHero } from "@/components/home/PageHero";
 
 export const metadata = {
   title: "Book a Tour |Eden Childcare",

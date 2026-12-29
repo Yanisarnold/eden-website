@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BUSINESS, whatsappLink } from "@/data/business";
-import { EnquiryButton } from "@/components/EnquiryModal";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
 
 /**
  * Bottom sticky parent CTA.

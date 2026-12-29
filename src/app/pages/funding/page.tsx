@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { whatsappLink } from "@/data/business";
 import { IMAGES } from "@/data/images";
-import { PageHero } from "@/components/PageHero";
-import { EnquiryButton } from "@/components/EnquiryModal";
-import { FundingEligibilityChecker } from "@/components/FundingEligibilityChecker";
+import { PageHero } from "@/components/home/PageHero";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
+import { FundingEligibilityChecker } from "@/components/admission/FundingEligibilityChecker";
 
 export const metadata: Metadata = {
   title: "Government Funding & Funded Hours | Eden Childcare",

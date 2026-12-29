@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { IMAGES, sized, type CuratedImage } from "@/data/images";
-import { Reviews } from "@/components/Reviews";
-import { FAQ } from "@/components/FAQ";
-import { EnquiryButton } from "@/components/EnquiryModal";
-import { HomepageNurseryLocator } from "@/components/HomepageNurseryLocator";
-import { ActivityCards } from "@/components/ActivityCards";
+import { Reviews } from "@/components/home/Reviews";
+import { FAQ } from "@/components/miscellanous/FAQ";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
+import { HomepageNurseryLocator } from "@/components/home/HomepageNurseryLocator";
+import { ActivityCards } from "@/components/cards/ActivityCards";
 import { getHomepageHero } from "../sanity/lib/homepage";
-import { HeroSlideshow } from "@/components/HeroSlideshow";
+import { HeroSlideshow } from "@/components/home/HeroSlideshow";
 
 interface RoomCard {
   title: string;

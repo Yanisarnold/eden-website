@@ -1,5 +1,5 @@
 import { FEE_DOCUMENTS } from "@/data/fee-documents";
-import { EnquiryButton } from "./EnquiryModal";
+import { EnquiryButton } from "../admission/EnquiryModal";
 
 export function FeeButton({
   slug = "all",
