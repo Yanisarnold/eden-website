@@ -12,7 +12,6 @@ import {
   type Service,
 } from "@/data/business";
 import { ActivityCards } from "@/components/ActivityCards";
-
 import { EnquiryButton } from "@/components/EnquiryModal";
 import { getNurseryPhotos } from "@/sanity/lib/nursery-photos";
 
@@ -216,6 +215,7 @@ export default async function LocationPage({ params }: PageProps) {
       </section>
 
       <section className="border-y border-charcoal/10 bg-surface-warm py-20 md:py-24">
+        
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-6 lg:grid-cols-2">
           <div className="rounded-[2rem] border border-charcoal/10 bg-white p-7 shadow-[0_18px_50px_rgba(43,42,38,0.06)] md:p-9">
             <p className="mb-5 text-xs uppercase tracking-[0.4em] text-mauve-dark">
