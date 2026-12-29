@@ -120,7 +120,7 @@ export function TeamModal() {
                   {BUSINESS.practitioner.role}
                 </dd>
                 <dt className="text-text-muted">Nursery</dt>
-                <dd className="text-charcoal-light">Eden Childcare Group</dd>
+                <dd className="text-charcoal-light">Eden Childcare</dd>
               </dl>
             </div>
           </article>

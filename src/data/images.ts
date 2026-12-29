@@ -21,7 +21,7 @@ export function sized(img: CuratedImage, width: number, quality = 80): string {
 }
 
 const edenCredit = {
-  photographer: "Eden Childcare Group",
+  photographer: "Eden Childcare",
   photographerUrl: "https://edenchildcaregroup.co.uk",
 };
 

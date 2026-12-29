@@ -6,9 +6,9 @@ import { EnquiryButton } from "@/components/EnquiryModal";
 import { FundingEligibilityChecker } from "@/components/FundingEligibilityChecker";
 
 export const metadata: Metadata = {
-  title: "Government Funding & Funded Hours | Eden Childcare Group",
+  title: "Government Funding & Funded Hours | Eden Childcare",
   description:
-    "Funded childcare from 9 months for eligible working parents, 2-year-old funding, 15 and 30 funded hours, Tax-Free Childcare and Universal Credit support at Eden Childcare Group — Streatham, Croydon, Rochester and Holden Park.",
+    "Funded childcare from 9 months for eligible working parents, 2-year-old funding, 15 and 30 funded hours, Tax-Free Childcare and Universal Credit support atEden Childcare — Streatham, Croydon, Rochester and Holden Park.",
 };
 
 const officialGuides = [

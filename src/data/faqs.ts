@@ -1,5 +1,5 @@
 /**
- * FAQ entries for Eden Childcare Group.
+ * FAQ entries forEden Childcare.
  * Tone: warm, direct, parent-to-parent. No jargon, no hard sell.
  */
 
