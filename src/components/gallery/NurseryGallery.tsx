@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { BUSINESS } from "@/data/business";
 import { NurseryPhoto } from "@/data/nursery-media";
-import { EnquiryButton } from "./EnquiryModal";
+import { EnquiryButton } from "../admission/EnquiryModal";
 export function NurseryGallery({
   allphotos,
 }: {

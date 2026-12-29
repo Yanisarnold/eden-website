@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BUSINESS, whatsappLink } from "@/data/business";
-import { Logo } from "@/components/Logo";
+import { Logo } from "@/components/layout/Logo";
 
 const aboutLinks = [
   { href: "/about", label: "About Eden" },

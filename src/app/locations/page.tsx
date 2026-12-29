@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { whatsappLink } from "@/data/business";
-import { LocationMapClient } from "@/components/LocationMapClient";
-import { EnquiryButton } from "@/components/EnquiryModal";
-import { NurserCard } from "@/components/NurseryCards";
+import { LocationMapClient } from "@/components/map/LocationMapClient";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
+import { NurserCard } from "@/components/cards/NurseryCards";
 
 export const metadata: Metadata = {
   title: "Our Nurseries |Eden Childcare",
   description:
-    "FindEden Childcare nurseries in Croydon, Streatham, Rochester and Holden Park in Tunbridge Wells.",
+    "Find Eden Childcare nurseries in Croydon, Streatham, Rochester and Holden Park in Tunbridge Wells.",
 };
 
 export default function LocationsPage() {

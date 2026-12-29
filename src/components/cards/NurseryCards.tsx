@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { BUSINESS, roadNameWithoutNumber } from "@/data/business";
-import { EnquiryButton } from "@/components/EnquiryModal";
-import { FeeButton } from "@/components/FeeButton";
-import { PhotoCarousel } from "@/components/PhotoCarousel";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
+import { FeeButton } from "@/components/button/FeeButton";
+import { PhotoCarousel } from "@/components/gallery/PhotoCarousel";
 import { getNurseryPhotos } from "@/sanity/lib/nursery-photos";
 
 const photos = await getNurseryPhotos();

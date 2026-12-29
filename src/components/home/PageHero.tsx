@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CuratedImage } from "@/data/images";
-import { EnquiryButton } from "@/components/EnquiryModal";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
 
 type PageHeroProps = {
   eyebrow: string;

@@ -1,6 +1,6 @@
-import { PageHero } from "@/components/PageHero";
+import { PageHero } from "@/components/home/PageHero";
 import { IMAGES } from "@/data/images";
-import { NurseryGallery } from "@/components/NurseryGallery";
+import { NurseryGallery } from "@/components/gallery/NurseryGallery";
 import { getNurseryPhotos } from "@/sanity/lib/nursery-photos";
 export const metadata = {
   title: "Gallery |Eden Childcare",

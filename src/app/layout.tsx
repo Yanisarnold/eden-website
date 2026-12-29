@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { EnquiryModal } from "@/components/EnquiryModal";
-import { TeamModal } from "@/components/TeamModal";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { EnquiryModal } from "@/components/admission/EnquiryModal";
+import { TeamModal } from "@/components/layout/TeamModal";
 import { BUSINESS } from "@/data/business";
 
 const fraunces = Fraunces({

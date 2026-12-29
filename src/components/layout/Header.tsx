@@ -4,19 +4,19 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
-import { EnquiryButton } from "./EnquiryModal";
+import { EnquiryButton } from "./../admission/EnquiryModal";
 import { BUSINESS, roadNameWithoutNumber, whatsappLink } from "@/data/business";
 
 const aboutLinks = [
-  { href: "/about", label: "About Eden" },
-  { href: "/programmes", label: "Programmes" },
-  { href: "/gallery", label: "Gallery" },
+  { href: "/pages/about", label: "About Eden" },
+  { href: "/pages/programmes", label: "Programmes" },
+  { href: "/pages/gallery", label: "Gallery" },
 ];
 
 const admissionsLinks = [
   { href: "#book-a-tour", label: "Book a tour", enquiry: true },
-  { href: "/funding", label: "Funding", enquiry: false },
-  { href: "/fees", label: "Fees", enquiry: false },
+  { href: "/pages/funding", label: "Funding", enquiry: false },
+  { href: "/pages/fees", label: "Fees", enquiry: false },
 ];
 
 type DropdownLink = {

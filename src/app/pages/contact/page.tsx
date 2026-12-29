@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { BUSINESS, whatsappLink } from "@/data/business";
 import { IMAGES } from "@/data/images";
-import { ContactLocations } from "@/components/ContactLocations";
-import { EnquiryButton } from "@/components/EnquiryModal";
-import { PageHero } from "@/components/PageHero";
+import { ContactLocations } from "@/components/map/ContactLocations";
+import { EnquiryButton } from "@/components/admission/EnquiryModal";
+import { PageHero } from "@/components/home/PageHero";
 
 export const metadata: Metadata = {
   title: "Contact Eden Childcare",
