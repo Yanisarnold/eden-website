@@ -160,8 +160,18 @@ export default async function LocationPage({ params }: PageProps) {
                 </a>
               )}
             </div>
-            <p><a  className="google-review mt-3 block text-eden-green underline decoration-eden-gold underline-offset-4 text-sm text-center" href={location.googleReview} target="_blank"
-                  rel="noopener noreferrer">Already with us? Leave a Google review</a></p>
+            {"googleReview" in location && location.googleReview && (
+              <p>
+                <a
+                  className="google-review mt-3 block text-eden-green underline decoration-eden-gold underline-offset-4 text-sm text-center"
+                  href={location.googleReview}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Already with us? Leave a Google review
+                </a>
+              </p>
+            )}
           </div>
         </div>
       </section>
