@@ -8,7 +8,7 @@ Netlify (automatic deployment)\
 for learning how to secure code, development workflows, deployments and
 cloud infrastructure.
 
-------------------------------------------------------------------------
+---
 
 ## 1. What this project is about
 
@@ -17,14 +17,14 @@ GitHub and deploying it to Netlify whenever you push changes. That is a
 useful starting point for cybersecurity because a real website has
 several security boundaries:
 
--   The source code and its dependencies need to be trustworthy.
--   The GitHub repository needs appropriate access controls.
--   The deployment process needs to use secrets safely and only deploy
-    trusted changes.
--   The live website needs protection against common web application
-    attacks.
--   The infrastructure hosting the website needs secure identities,
-    permissions, network controls, logging and monitoring.
+- The source code and its dependencies need to be trustworthy.
+- The GitHub repository needs appropriate access controls.
+- The deployment process needs to use secrets safely and only deploy
+  trusted changes.
+- The live website needs protection against common web application
+  attacks.
+- The infrastructure hosting the website needs secure identities,
+  permissions, network controls, logging and monitoring.
 
 We will improve the existing project gradually. We will not replace the
 current hosting arrangement or make risky production changes just to
@@ -47,13 +47,13 @@ By the end, you should be able to:
 8.  Write a short security assessment with findings, risks and
     remediation actions.
 
-------------------------------------------------------------------------
+---
 
 ## 2. Understand the current architecture
 
 The current flow is:
 
-``` text
+```text
 Developer's computer
        |
        | edit and test Next.js code
@@ -74,64 +74,67 @@ Live website
 
 ### What each component does
 
-  -----------------------------------------------------------------------
-  Component               What it does            Why it matters for
-                                                  security
-  ----------------------- ----------------------- -----------------------
-  Developer's computer    Where you edit and run  Keep the machine
-                          the project             updated, protect
-                                                  accounts and avoid
-                                                  storing secrets
-                                                  carelessly.
+---
 
-  VS Code                 Code editor             Helps inspect source
-                                                  files, configuration
-                                                  and dependencies.
-                                                  Extensions should come
-                                                  from trusted
-                                                  publishers.
+Component What it does Why it matters for
+security
 
-  Next.js                 React framework used to Provides routing,
-                          build the website       rendering and
-                                                  server-side
-                                                  capabilities. Security
-                                                  depends on how routes,
-                                                  inputs, data and
-                                                  configuration are
-                                                  implemented.
+---
 
-  Git                     Version-control system  Records changes and
-                                                  allows you to review,
-                                                  compare and roll back
-                                                  code.
+Developer's computer Where you edit and run Keep the machine
+the project updated, protect
+accounts and avoid
+storing secrets
+carelessly.
 
-  GitHub                  Hosts the Git           Repository permissions,
-                          repository and supports MFA, branch rules,
-                          collaboration           secret protection and
-                                                  workflow permissions
-                                                  help protect the code
-                                                  supply chain.
+VS Code Code editor Helps inspect source
+files, configuration
+and dependencies.
+Extensions should come
+from trusted
+publishers.
 
-  Netlify                 Builds and hosts the    Holds deployment
-                          deployed website        configuration and
-                                                  possibly environment
-                                                  variables. Account
-                                                  access and build
-                                                  settings must be
-                                                  protected.
+Next.js React framework used to Provides routing,
+build the website rendering and
+server-side
+capabilities. Security
+depends on how routes,
+inputs, data and
+configuration are
+implemented.
 
-  npm                     JavaScript package      Installs libraries your
-                          manager                 application depends on.
-                                                  A vulnerable or
-                                                  compromised dependency
-                                                  can affect your
-                                                  application.
+Git Version-control system Records changes and
+allows you to review,
+compare and roll back
+code.
 
-  Browser                 Runs the client-facing  Anything sent to the
-                          website                 browser should be
-                                                  treated as visible to
-                                                  visitors.
-  -----------------------------------------------------------------------
+GitHub Hosts the Git Repository permissions,
+repository and supports MFA, branch rules,
+collaboration secret protection and
+workflow permissions
+help protect the code
+supply chain.
+
+Netlify Builds and hosts the Holds deployment
+deployed website configuration and
+possibly environment
+variables. Account
+access and build
+settings must be
+protected.
+
+npm JavaScript package Installs libraries your
+manager application depends on.
+A vulnerable or
+compromised dependency
+can affect your
+application.
+
+Browser Runs the client-facing Anything sent to the
+website browser should be
+treated as visible to
+visitors.
+-----------------------------------------------------------------------
 
 ### Important distinction: front end and back end
 
@@ -145,65 +148,68 @@ Never put private credentials in browser-accessible code. In Next.js,
 variables beginning with `NEXT_PUBLIC_` are intended to be exposed to
 the browser and must not contain secrets.
 
-------------------------------------------------------------------------
+---
 
 ## 3. The learning roadmap
 
 We will follow this sequence. Each stage builds on the previous one.
 
-  -----------------------------------------------------------------------
-  Stage             Focus             What you will     Evidence to keep
-                                      practise          
-  ----------------- ----------------- ----------------- -----------------
-  1                 Repository and    Git status,       Repository
-                    account security  tracked files,    security
-                                      `.gitignore`,     checklist
-                                      GitHub security   
-                                      settings          
+---
 
-  2                 Dependency        `npm audit`,      Dependency audit
-                    security          package review,   notes
-                                      safe updates      
+Stage Focus What you will Evidence to keep
+practise
 
-  3                 Secure            GitHub Actions,   CI workflow and
-                    development       automated checks, successful run
-                    pipeline          permissions       
+---
 
-  4                 Web application   Security headers, Web security
-                    security          input handling,   review
-                                      authentication    
-                                      and OWASP risks   
-                                      where relevant    
+1 Repository and Git status, Repository
+account security tracked files, security
+`.gitignore`, checklist
+GitHub security  
+settings
 
-  5                 Netlify           Environment       Deployment
-                    deployment        variables, deploy security notes
-                    security          contexts, access  
-                                      and build         
-                                      configuration     
+2 Dependency `npm audit`, Dependency audit
+security package review, notes
+safe updates
 
-  6                 AWS fundamentals  Accounts,         AWS environment
-                                      regions,          diagram
-                                      services, billing 
-                                      and shared        
-                                      responsibility    
+3 Secure GitHub Actions, CI workflow and
+development automated checks, successful run
+pipeline permissions
 
-  7                 AWS IAM           Policies, roles,  IAM policy
-                                      trust             exercises
-                                      relationships,    
-                                      MFA and least     
-                                      privilege         
+4 Web application Security headers, Web security
+security input handling, review
+authentication  
+and OWASP risks  
+where relevant
 
-  8                 AWS               S3, VPC, security Secure cloud lab
-                    infrastructure    groups, EC2 and   
-                                      encryption        
+5 Netlify Environment Deployment
+deployment variables, deploy security notes
+security contexts, access  
+and build  
+configuration
 
-  9                 Monitoring and    CloudTrail,       Investigation and
-                    assessment        CloudWatch,       risk report
-                                      GuardDuty and AWS 
-                                      Config            
-  -----------------------------------------------------------------------
+6 AWS fundamentals Accounts, AWS environment
+regions, diagram
+services, billing
+and shared  
+responsibility
 
-------------------------------------------------------------------------
+7 AWS IAM Policies, roles, IAM policy
+trust exercises
+relationships,  
+MFA and least  
+privilege
+
+8 AWS S3, VPC, security Secure cloud lab
+infrastructure groups, EC2 and  
+encryption
+
+9 Monitoring and CloudTrail, Investigation and
+assessment CloudWatch, risk report
+GuardDuty and AWS
+Config
+-----------------------------------------------------------------------
+
+---
 
 # Part A --- Secure the existing website
 
@@ -213,7 +219,7 @@ We will follow this sequence. Each stage builds on the previous one.
 
 Run:
 
-``` bash
+```bash
 git status
 ```
 
@@ -228,7 +234,7 @@ accidentally including unrelated changes in a commit.
 
 Run:
 
-``` bash
+```bash
 git remote -v
 ```
 
@@ -243,7 +249,7 @@ Check that it is the correct repository before pushing changes.
 
 Run:
 
-``` bash
+```bash
 git ls-files
 ```
 
@@ -266,7 +272,7 @@ ignore.
 
 For a Next.js project, common entries include:
 
-``` gitignore
+```gitignore
 node_modules/
 .next/
 out/
@@ -277,13 +283,13 @@ out/
 
 **What each entry means:**
 
--   `node_modules/`: installed packages; normally recreated from the
-    package files.
--   `.next/`: generated Next.js build output.
--   `out/`: generated static export output, if used.
--   `.env` and `.env.*`: environment files that may contain credentials
-    or configuration.
--   `!.env.example`: allows a safe example template to be committed.
+- `node_modules/`: installed packages; normally recreated from the
+  package files.
+- `.next/`: generated Next.js build output.
+- `out/`: generated static export output, if used.
+- `.env` and `.env.*`: environment files that may contain credentials
+  or configuration.
+- `!.env.example`: allows a safe example template to be committed.
 
 **Important limitation:** `.gitignore` does not untrack a file that Git
 already tracks. If a secret file has already been committed, deal with
@@ -299,14 +305,14 @@ credentials.
 
 In Next.js:
 
--   Server-only environment variables should not be exposed to the
-    browser.
--   Variables prefixed with `NEXT_PUBLIC_` are included in
-    browser-facing code and must be treated as public.
--   A `.env.example` file can document the names of required variables
-    using placeholder values, not real secrets.
--   Production secrets should be stored in the hosting provider's secure
-    environment-variable settings, not committed to Git.
+- Server-only environment variables should not be exposed to the
+  browser.
+- Variables prefixed with `NEXT_PUBLIC_` are included in
+  browser-facing code and must be treated as public.
+- A `.env.example` file can document the names of required variables
+  using placeholder values, not real secrets.
+- Production secrets should be stored in the hosting provider's secure
+  environment-variable settings, not committed to Git.
 
 **Exercise:** Inspect the names of environment variables your project
 expects. Do not copy their values into notes, screenshots or chat
@@ -316,25 +322,25 @@ messages.
 
 Review these controls in GitHub:
 
--   **Multi-factor authentication (MFA):** Adds another verification
-    step to protect account access.
--   **Repository access:** Check who can write to or administer the
-    repository.
--   **Branch protection or rulesets:** Can require reviews and
-    successful checks before changes reach a protected branch.
--   **Dependabot alerts:** Notifies you about known vulnerable
-    dependencies.
--   **Secret scanning and push protection:** Where available for your
-    repository and plan, helps identify or block exposed credentials.
--   **Code scanning:** Can identify certain code-level security
-    weaknesses.
+- **Multi-factor authentication (MFA):** Adds another verification
+  step to protect account access.
+- **Repository access:** Check who can write to or administer the
+  repository.
+- **Branch protection or rulesets:** Can require reviews and
+  successful checks before changes reach a protected branch.
+- **Dependabot alerts:** Notifies you about known vulnerable
+  dependencies.
+- **Secret scanning and push protection:** Where available for your
+  repository and plan, helps identify or block exposed credentials.
+- **Code scanning:** Can identify certain code-level security
+  weaknesses.
 
 A public repository is not automatically insecure. Public source code
 can be appropriate for a portfolio. The key is to ensure that it
 contains no secrets, personal data or private business information, and
 that write access is tightly controlled.
 
-------------------------------------------------------------------------
+---
 
 ## 5. Stage 2: Understand and review dependencies
 
@@ -348,7 +354,7 @@ and `pnpm-lock.yaml` indicates pnpm.
 
 If the project uses npm, run:
 
-``` bash
+```bash
 npm audit
 ```
 
@@ -357,16 +363,16 @@ advisories.
 
 **What to learn from the output:**
 
--   Package name: which dependency is affected.
--   Severity: how serious the advisory is assessed to be.
--   Direct or transitive dependency: whether your project uses the
-    package directly or another package brings it in.
--   Vulnerable version range: which versions are affected.
--   Fix availability: whether a safer version is available.
+- Package name: which dependency is affected.
+- Severity: how serious the advisory is assessed to be.
+- Direct or transitive dependency: whether your project uses the
+  package directly or another package brings it in.
+- Vulnerable version range: which versions are affected.
+- Fix availability: whether a safer version is available.
 
 Then run:
 
-``` bash
+```bash
 npm outdated
 ```
 
@@ -378,7 +384,7 @@ changes and test before updating.
 
 Avoid blindly running:
 
-``` bash
+```bash
 npm audit fix --force
 ```
 
@@ -390,17 +396,17 @@ affected packages, whether fixes are available and what you did. Do not
 claim that the application is secure merely because an audit reports
 zero vulnerabilities; audits have limitations.
 
-------------------------------------------------------------------------
+---
 
 ## 6. Stage 3: Add automated checks with GitHub Actions
 
 A CI/CD pipeline automates parts of the process of checking and
 deploying code.
 
--   **Continuous Integration (CI):** Automatically checks changes, for
-    example by installing dependencies, linting and running tests.
--   **Continuous Delivery/Deployment (CD):** Prepares or automatically
-    releases changes to an environment.
+- **Continuous Integration (CI):** Automatically checks changes, for
+  example by installing dependencies, linting and running tests.
+- **Continuous Delivery/Deployment (CD):** Prepares or automatically
+  releases changes to an environment.
 
 Your current setup already deploys when you push to GitHub through
 Netlify. We will first add checks, without changing the deployment
@@ -428,20 +434,20 @@ provide repeatable feedback before changes are accepted or deployed.
 
 ### Security concepts to learn
 
--   Workflow permissions: grant a workflow only the GitHub permissions
-    it needs.
--   Pinned actions: reduce the risk of an action changing unexpectedly;
-    pinning to a full commit SHA is the strongest reference.
--   Secrets: expose credentials only to the job or step that needs them.
--   Pull requests: allow changes to be reviewed before merging.
--   Protected branches: help prevent unreviewed or failing changes from
-    reaching the main branch.
+- Workflow permissions: grant a workflow only the GitHub permissions
+  it needs.
+- Pinned actions: reduce the risk of an action changing unexpectedly;
+  pinning to a full commit SHA is the strongest reference.
+- Secrets: expose credentials only to the job or step that needs them.
+- Pull requests: allow changes to be reviewed before merging.
+- Protected branches: help prevent unreviewed or failing changes from
+  reaching the main branch.
 
 We will create a workflow only after checking your existing scripts in
 `package.json` and identifying the correct Node.js version. Do not copy
 a generic workflow blindly.
 
-------------------------------------------------------------------------
+---
 
 ## 7. Stage 4: Web application security
 
@@ -455,27 +461,30 @@ protections.
 
 Examples include:
 
-  -----------------------------------------------------------------------
-  Header                              Purpose
-  ----------------------------------- -----------------------------------
-  `Content-Security-Policy` (CSP)     Restricts which sources the browser
-                                      may load scripts, styles, images
-                                      and other resources from.
+---
 
-  `Strict-Transport-Security` (HSTS)  Tells browsers to use HTTPS for
-                                      future connections after a valid
-                                      HTTPS response.
+Header Purpose
 
-  `X-Content-Type-Options: nosniff`   Helps prevent browsers from
-                                      guessing a different content type.
+---
 
-  `Referrer-Policy`                   Controls how much referrer
-                                      information is sent with requests.
+`Content-Security-Policy` (CSP) Restricts which sources the browser
+may load scripts, styles, images
+and other resources from.
 
-  `frame-ancestors` in CSP            Controls which sites can embed the
-                                      page in a frame, helping prevent
-                                      clickjacking.
-  -----------------------------------------------------------------------
+`Strict-Transport-Security` (HSTS) Tells browsers to use HTTPS for
+future connections after a valid
+HTTPS response.
+
+`X-Content-Type-Options: nosniff` Helps prevent browsers from
+guessing a different content type.
+
+`Referrer-Policy` Controls how much referrer
+information is sent with requests.
+
+`frame-ancestors` in CSP Controls which sites can embed the
+page in a frame, helping prevent
+clickjacking.
+-----------------------------------------------------------------------
 
 We will choose and test headers based on the site's needs. An overly
 restrictive CSP can break legitimate scripts, images, analytics or
@@ -487,11 +496,11 @@ configured.
 If the website has forms, search, booking requests or other user input,
 we need to understand:
 
--   Which fields accept user input.
--   Where the input goes.
--   Whether it is validated on the server.
--   Whether it is safely displayed or stored.
--   Whether any external service receives it.
+- Which fields accept user input.
+- Where the input goes.
+- Whether it is validated on the server.
+- Whether it is safely displayed or stored.
+- Whether any external service receives it.
 
 Client-side validation improves usability but is not a security
 boundary. Server-side validation is required wherever the server
@@ -501,8 +510,8 @@ processes untrusted input.
 
 If the website has an admin area or user accounts:
 
--   Authentication asks, "Who are you?"
--   Authorisation asks, "What are you allowed to do?"
+- Authentication asks, "Who are you?"
+- Authorisation asks, "What are you allowed to do?"
 
 A logged-in user should not automatically have administrator
 permissions. Sensitive operations need server-side authorisation checks.
@@ -521,7 +530,7 @@ applies to this website. Relevant areas may include access-control
 failures, security misconfiguration, injection, authentication failures
 and vulnerable or outdated components.
 
-------------------------------------------------------------------------
+---
 
 ## 8. Stage 5: Secure the Netlify deployment
 
@@ -530,15 +539,15 @@ GitHub.
 
 We will review:
 
--   Which GitHub repository is connected.
--   Which branch deploys to production.
--   Whether pull requests create preview deployments.
--   Who can access the Netlify team and site settings.
--   Where environment variables are stored.
--   Which environment variables are available to production and
-    previews.
--   Whether deploy previews could expose test data or private
-    configuration.
+- Which GitHub repository is connected.
+- Which branch deploys to production.
+- Whether pull requests create preview deployments.
+- Who can access the Netlify team and site settings.
+- Where environment variables are stored.
+- Which environment variables are available to production and
+  previews.
+- Whether deploy previews could expose test data or private
+  configuration.
 
 ### Important deployment principle
 
@@ -550,7 +559,7 @@ production credentials where possible.
 Do not paste Netlify environment-variable values into GitHub, source
 files or project documentation.
 
-------------------------------------------------------------------------
+---
 
 # Part B --- Move into AWS cloud security
 
@@ -565,73 +574,76 @@ migrate your mum's live website to AWS just to learn.
 
 ### AWS components and what they do
 
-  -----------------------------------------------------------------------
-  AWS component           What it does            Security value
-  ----------------------- ----------------------- -----------------------
-  AWS account             Boundary for AWS        Provides an environment
-                          resources, billing and  in which to organise
-                          access                  and govern resources.
+---
 
-  AWS IAM                 Controls identities and Determines who or what
-                          permissions             can perform actions.
+AWS component What it does Security value
 
-  IAM policy              JSON document defining  Allows or denies
-                          permissions             specific actions on
-                                                  specified resources.
+---
 
-  IAM role                Identity that can be    Provides temporary
-                          assumed by a trusted    permissions without
-                          principal               sharing long-term user
-                                                  credentials.
+AWS account Boundary for AWS Provides an environment
+resources, billing and in which to organise
+access and govern resources.
 
-  Trust policy            Defines who can assume  Controls which
-                          a role                  identities or services
-                                                  may use that role.
+AWS IAM Controls identities and Determines who or what
+permissions can perform actions.
 
-  MFA                     Requires an additional  Makes account
-                          authentication factor   compromise harder.
+IAM policy JSON document defining Allows or denies
+permissions specific actions on
+specified resources.
 
-  S3                      Object storage          Stores files and data;
-                                                  access and encryption
-                                                  must be configured
-                                                  appropriately.
+IAM role Identity that can be Provides temporary
+assumed by a trusted permissions without
+principal sharing long-term user
+credentials.
 
-  EC2                     Virtual server service  Runs workloads;
-                                                  requires
-                                                  operating-system and
-                                                  network hardening.
+Trust policy Defines who can assume Controls which
+a role identities or services
+may use that role.
 
-  VPC                     Isolated virtual        Helps control network
-                          network                 boundaries and
-                                                  connectivity.
+MFA Requires an additional Makes account
+authentication factor compromise harder.
 
-  Security group          Stateful virtual        Restricts inbound and
-                          firewall for supported  outbound network
-                          resources               traffic.
+S3 Object storage Stores files and data;
+access and encryption
+must be configured
+appropriately.
 
-  CloudTrail              Records AWS account     Supports audit,
-                          activity and API events investigation and
-                                                  accountability.
+EC2 Virtual server service Runs workloads;
+requires
+operating-system and
+network hardening.
 
-  CloudWatch              Collects logs, metrics  Helps monitor systems
-                          and alarms              and detect operational
-                                                  problems.
+VPC Isolated virtual Helps control network
+network boundaries and
+connectivity.
 
-  GuardDuty               Managed                 Analyses supported data
-                          threat-detection        sources for suspicious
-                          service                 activity.
+Security group Stateful virtual Restricts inbound and
+firewall for supported outbound network
+resources traffic.
 
-  AWS Config              Records and evaluates   Helps identify
-                          resource configurations configuration changes
-                                                  and assess compliance.
+CloudTrail Records AWS account Supports audit,
+activity and API events investigation and
+accountability.
 
-  CloudFront              Content delivery        Distributes website
-                          network                 content and can add
-                                                  security controls at
-                                                  the edge.
-  -----------------------------------------------------------------------
+CloudWatch Collects logs, metrics Helps monitor systems
+and alarms and detect operational
+problems.
 
-------------------------------------------------------------------------
+GuardDuty Managed Analyses supported data
+threat-detection sources for suspicious
+service activity.
+
+AWS Config Records and evaluates Helps identify
+resource configurations configuration changes
+and assess compliance.
+
+CloudFront Content delivery Distributes website
+network content and can add
+security controls at
+the edge.
+-----------------------------------------------------------------------
+
+---
 
 ## 10. AWS IAM: the central learning objective
 
@@ -644,13 +656,13 @@ The central question is:
 
 ### 10.1 IAM identities
 
--   **IAM user:** An identity created in an AWS account. For human
-    access, AWS generally recommends federation or IAM Identity Center
-    rather than creating long-term IAM users wherever possible.
--   **IAM group:** A way to organise IAM users and attach permissions to
-    them.
--   **IAM role:** An identity with permissions that a trusted person,
-    application or service can assume.
+- **IAM user:** An identity created in an AWS account. For human
+  access, AWS generally recommends federation or IAM Identity Center
+  rather than creating long-term IAM users wherever possible.
+- **IAM group:** A way to organise IAM users and attach permissions to
+  them.
+- **IAM role:** An identity with permissions that a trusted person,
+  application or service can assume.
 
 ### 10.2 IAM policies
 
@@ -659,7 +671,7 @@ An IAM policy is commonly written in JSON. It describes permissions.
 A simplified example of a policy that allows listing one named S3 bucket
 is:
 
-``` json
+```json
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -678,11 +690,11 @@ inside it.
 
 Understand the main fields:
 
--   `Version`: policy language version.
--   `Statement`: one or more permission statements.
--   `Effect`: `Allow` or `Deny`.
--   `Action`: the AWS API actions covered.
--   `Resource`: the resource to which the statement applies.
+- `Version`: policy language version.
+- `Statement`: one or more permission statements.
+- `Effect`: `Allow` or `Deny`.
+- `Action`: the AWS API actions covered.
+- `Resource`: the resource to which the statement applies.
 
 ### 10.3 Least privilege
 
@@ -697,9 +709,9 @@ receive permission to administer every AWS service.
 
 These are different:
 
--   A **trust policy** determines who is allowed to assume a role.
--   A **permissions policy** determines what the role can do after it
-    has been assumed.
+- A **trust policy** determines who is allowed to assume a role.
+- A **permissions policy** determines what the role can do after it
+  has been assumed.
 
 This distinction is especially important when connecting GitHub Actions
 to AWS.
@@ -711,7 +723,7 @@ token and have AWS verify it through OpenID Connect (OIDC).
 
 The flow is:
 
-``` text
+```text
 GitHub Actions workflow
         |
         | requests an OIDC identity token
@@ -734,7 +746,7 @@ This avoids storing a permanent AWS access key in GitHub secrets. The
 trust policy should restrict which repository, branch or workflow
 identity can assume the role.
 
-------------------------------------------------------------------------
+---
 
 ## 11. AWS learning exercises
 
@@ -788,7 +800,7 @@ investigation.
 
 **Learning outcome:** Understand basic AWS network security.
 
-------------------------------------------------------------------------
+---
 
 ## 12. Cost and safety rules for the AWS lab
 
@@ -809,7 +821,7 @@ Before creating AWS resources:
 A budget alert is not a hard spending cap. It can notify you after costs
 are incurred, so you must still monitor usage and clean up resources.
 
-------------------------------------------------------------------------
+---
 
 # Part C --- Document your work like a security professional
 
@@ -818,7 +830,7 @@ are incurred, so you must still monitor usage and clean up resources.
 Create a folder in your project or a separate learning repository, for
 example:
 
-``` text
+```text
 security-learning/
 │
 ├── README.md
@@ -850,51 +862,54 @@ sanitised screenshots and example values.
 A risk register records security issues, their possible impact and what
 should be done about them.
 
-  -----------------------------------------------------------------------
-  ID                Example finding   Potential impact  Example treatment
-  ----------------- ----------------- ----------------- -----------------
-  R-01              Secret            Unauthorised use  Revoke and rotate
-                    accidentally      of an external    the secret,
-                    committed to a    service           remove exposure
-                    public repository                   and review logs
+---
 
-  R-02              Dependency has a  Application       Assess exposure,
-                    known exploitable compromise or     update safely and
-                    vulnerability     service           test
-                                      disruption        
+ID Example finding Potential impact Example treatment
 
-  R-03              Deployment        Unauthorised      Apply least
-                    workflow has      changes to cloud  privilege and
-                    excessive         resources         restrict the
-                    permissions                         workflow identity
+---
 
-  R-04              Storage bucket is Unauthorised data Block public
-                    publicly          disclosure        access and review
-                    accessible                          bucket policies
-                    unintentionally                     
+R-01 Secret Unauthorised use Revoke and rotate
+accidentally of an external the secret,
+committed to a service remove exposure
+public repository and review logs
 
-  R-05              Insufficient      Difficult to      Enable
-                    audit logging     investigate       appropriate
-                                      suspicious        logging, protect
-                                      activity          logs and review
-                                                        them
-  -----------------------------------------------------------------------
+R-02 Dependency has a Application Assess exposure,
+known exploitable compromise or update safely and
+vulnerability service test
+disruption
+
+R-03 Deployment Unauthorised Apply least
+workflow has changes to cloud privilege and
+excessive resources restrict the
+permissions workflow identity
+
+R-04 Storage bucket is Unauthorised data Block public
+publicly disclosure access and review
+accessible bucket policies
+unintentionally
+
+R-05 Insufficient Difficult to Enable
+audit logging investigate appropriate
+suspicious logging, protect
+activity logs and review
+them
+-----------------------------------------------------------------------
 
 These are example risks, not claims that your website currently has
 these weaknesses.
 
 A useful assessment records:
 
--   Finding: what you observed.
--   Evidence: how you verified it.
--   Risk: what could happen and why it matters.
--   Severity: how serious the risk is.
--   Recommendation: what should change.
--   Owner: who is responsible.
--   Status: open, in progress or resolved.
--   Retest: how you confirmed the fix worked.
+- Finding: what you observed.
+- Evidence: how you verified it.
+- Risk: what could happen and why it matters.
+- Severity: how serious the risk is.
+- Recommendation: what should change.
+- Owner: who is responsible.
+- Status: open, in progress or resolved.
+- Retest: how you confirmed the fix worked.
 
-------------------------------------------------------------------------
+---
 
 ## 15. How to describe the completed project on your CV
 
@@ -903,26 +918,26 @@ out the work. Update it to reflect what you implemented and tested.
 
 **Secure Next.js Application and DevSecOps Learning Project**
 
--   Reviewed a Next.js application's repository, configuration and
-    dependency security.
--   Applied secure secret-handling practices and reviewed GitHub
-    repository protections.
--   Implemented automated code-quality and security checks in a CI
-    workflow.
--   Assessed relevant web application security controls and deployment
-    configuration.
--   Built an AWS learning environment to practise IAM roles,
-    least-privilege policies, S3 access controls and CloudTrail
-    auditing.
--   Documented security findings, evidence, risks and remediation
-    actions.
+- Reviewed a Next.js application's repository, configuration and
+  dependency security.
+- Applied secure secret-handling practices and reviewed GitHub
+  repository protections.
+- Implemented automated code-quality and security checks in a CI
+  workflow.
+- Assessed relevant web application security controls and deployment
+  configuration.
+- Built an AWS learning environment to practise IAM roles,
+  least-privilege policies, S3 access controls and CloudTrail
+  auditing.
+- Documented security findings, evidence, risks and remediation
+  actions.
 
 This project can demonstrate practical learning relevant to application
 security, cloud security, DevSecOps and GRC. It does not replace
 professional experience or a formal security qualification, but it gives
 you concrete work to explain in interviews.
 
-------------------------------------------------------------------------
+---
 
 # Part D --- Your immediate first steps
 
@@ -947,7 +962,7 @@ existing setup and record what you find.
 
 ### Commands for the initial npm-based review
 
-``` bash
+```bash
 git status
 git remote -v
 git ls-files
@@ -958,95 +973,98 @@ npm outdated
 Use the npm commands only if this project uses npm. If it uses Yarn or
 pnpm, use the corresponding package-manager commands instead.
 
-------------------------------------------------------------------------
+---
 
 ## 17. A glossary to keep beside you
 
-  -----------------------------------------------------------------------
-  Term                                Plain-English meaning
-  ----------------------------------- -----------------------------------
-  Authentication                      Proving who you are
+---
 
-  Authorisation                       Deciding what you are allowed to do
+Term Plain-English meaning
 
-  IAM                                 AWS identity and permission
-                                      management
+---
 
-  Least privilege                     Giving only the access required
+Authentication Proving who you are
 
-  MFA                                 Using more than one verification
-                                      factor
+Authorisation Deciding what you are allowed to do
 
-  Secret                              A credential such as a password,
-                                      API key or token
+IAM AWS identity and permission
+management
 
-  Environment variable                Configuration supplied to an
-                                      application at runtime or build
-                                      time
+Least privilege Giving only the access required
 
-  Dependency                          A package or library your
-                                      application relies on
+MFA Using more than one verification
+factor
 
-  Vulnerability                       A weakness that could be exploited
+Secret A credential such as a password,
+API key or token
 
-  CI/CD                               Automated processes for checking
-                                      and delivering code
+Environment variable Configuration supplied to an
+application at runtime or build
+time
 
-  SAST                                Static Application Security
-                                      Testing; examining code without
-                                      running the application
+Dependency A package or library your
+application relies on
 
-  DAST                                Dynamic Application Security
-                                      Testing; testing a running
-                                      application
+Vulnerability A weakness that could be exploited
 
-  OIDC                                A standard that lets one system
-                                      verify an identity assertion from
-                                      another
+CI/CD Automated processes for checking
+and delivering code
 
-  Encryption at rest                  Protecting stored data using
-                                      encryption
+SAST Static Application Security
+Testing; examining code without
+running the application
 
-  Encryption in transit               Protecting data while it moves
-                                      between systems
+DAST Dynamic Application Security
+Testing; testing a running
+application
 
-  Audit log                           A record of actions and events
+OIDC A standard that lets one system
+verify an identity assertion from
+another
 
-  CSP                                 Browser policy restricting
-                                      permitted content sources
+Encryption at rest Protecting stored data using
+encryption
 
-  VPC                                 An isolated virtual network in AWS
+Encryption in transit Protecting data while it moves
+between systems
 
-  Security group                      A set of network traffic rules for
-                                      supported AWS resources
+Audit log A record of actions and events
 
-  CloudTrail                          AWS service that records account
-                                      activity and API events
+CSP Browser policy restricting
+permitted content sources
 
-  Shared responsibility model         The division of security
-                                      responsibilities between AWS and
-                                      the customer
-  -----------------------------------------------------------------------
+VPC An isolated virtual network in AWS
 
-------------------------------------------------------------------------
+Security group A set of network traffic rules for
+supported AWS resources
+
+CloudTrail AWS service that records account
+activity and API events
+
+Shared responsibility model The division of security
+responsibilities between AWS and
+the customer
+-----------------------------------------------------------------------
+
+---
 
 ## 18. Official learning references
 
 Use official documentation as the main reference:
 
--   [Next.js documentation](https://nextjs.org/docs)
--   [Next.js security
-    guidance](https://nextjs.org/docs/app/guides/data-security)
--   [GitHub security features](https://docs.github.com/en/code-security)
--   [GitHub Actions documentation](https://docs.github.com/en/actions)
--   [Netlify documentation](https://docs.netlify.com/)
--   [AWS Skill Builder](https://skillbuilder.aws/)
--   [AWS IAM best
-    practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
--   [AWS security documentation](https://docs.aws.amazon.com/security/)
--   [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+- [Next.js documentation](https://nextjs.org/docs)
+- [Next.js security
+  guidance](https://nextjs.org/docs/app/guides/data-security)
+- [GitHub security features](https://docs.github.com/en/code-security)
+- [GitHub Actions documentation](https://docs.github.com/en/actions)
+- [Netlify documentation](https://docs.netlify.com/)
+- [AWS Skill Builder](https://skillbuilder.aws/)
+- [AWS IAM best
+  practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
+- [AWS security documentation](https://docs.aws.amazon.com/security/)
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
 
-------------------------------------------------------------------------
+---
 
 ## Final learning principle
 

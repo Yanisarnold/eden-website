@@ -1,4 +1,3 @@
-
 /**
  * Shared business info forEden Childcare.
  * Single source of truth — edit here, updates everywhere.
@@ -13,7 +12,7 @@ export type Service = {
   age: string;
   summary: string;
   ageOverrides?: Partial<Record<string, string>>;
-}
+};
 
 export const LOCATION_SERVICES = {
   toddlers: {
@@ -21,7 +20,7 @@ export const LOCATION_SERVICES = {
     age: "15 months-3 years",
     summary:
       "Active toddler care with language-rich play, early independence, creative activities and calm daily rhythms.",
-    ageOverrides: { Streatham : "6 months-3 years" }
+    ageOverrides: { Streatham: "6 months-3 years" },
   },
   preschool: {
     title: "Pre-school",
@@ -134,8 +133,8 @@ export const BUSINESS = {
       Streatham: "",
       Rochester: "01634 982123",
       Croydon: "",
-      Tunbridge: ""
-    }
+      Tunbridge: "",
+    },
   },
   email: "admin@edenchildcare.uk",
   admissionsEmail: "admin@edenchildcare.uk",
@@ -195,7 +194,7 @@ export const BUSINESS = {
       embedQuery:
         "https://www.google.com/maps?q=57+Pawsons+Road+Thornton+Heath+Croydon+CR0+2QA&output=embed",
       coordinates: { lat: 51.39911, lng: -0.09861 },
-      googleReview:"https://g.page/r/CXAGZ9FvXjArEBM/review"
+      googleReview: "https://g.page/r/CXAGZ9FvXjArEBM/review",
     },
     {
       slug: "streatham",
@@ -236,7 +235,7 @@ export const BUSINESS = {
       embedQuery:
         "https://www.google.com/maps?q=211-213+Streatham+High+Road+London+SW16+6EG&output=embed",
       coordinates: { lat: 51.42785, lng: -0.13104 },
-      googleReview:"https://g.page/r/CbSZ5rm8_1cAEBM/review"
+      googleReview: "https://g.page/r/CbSZ5rm8_1cAEBM/review",
     },
     {
       slug: "rochester",
@@ -272,7 +271,7 @@ export const BUSINESS = {
       embedQuery:
         "https://www.google.com/maps?q=St+Justus+Church+Clifton+Close+Rochester+Kent+ME2+2HG&output=embed",
       coordinates: { lat: 51.3946, lng: 0.47982 },
-      googleReview:"https://g.page/r/CdThSATUN8e5EBM/review"
+      googleReview: "https://g.page/r/CdThSATUN8e5EBM/review",
     },
     {
       slug: "holden-park",
