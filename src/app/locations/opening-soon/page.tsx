@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LocationPage from "../[slug]/page";
 
 export const metadata: Metadata = {
-  title: "Holden Park | Eden Childcare Group",
+  title: "Holden Park |Eden Childcare",
   description: "Holden Park Pre-school in Southborough, Tunbridge Wells.",
 };
 

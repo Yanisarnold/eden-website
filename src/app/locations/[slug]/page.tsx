@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     : `${location.shortName} Nursery`;
 
   return {
-    title: `${titleName} | Eden Childcare Group`,
+    title: `${titleName} |Eden Childcare`,
     description: `${location.strapline} ${location.display}.`,
   };
 }
@@ -77,7 +77,7 @@ export default async function LocationPage({ params }: PageProps) {
         <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-end gap-10 px-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-xs tracking-[0.4em] uppercase text-mauve-dark mb-6">
-              {location.comingSoon ? "Eden — new nursery" : `Eden ${location.shortName}`}
+              {location.comingSoon ? "Eden — new nursery" : `Eden`}
             </p>
             <h1
               className="text-5xl md:text-7xl font-light leading-tight text-charcoal"
@@ -160,6 +160,8 @@ export default async function LocationPage({ params }: PageProps) {
                 </a>
               )}
             </div>
+            <p><a  className="google-review mt-3 block text-eden-green underline decoration-eden-gold underline-offset-4 text-sm text-center" href={location.googleReview} target="_blank"
+                  rel="noopener noreferrer">Already with us? Leave a Google review</a></p>
           </div>
         </div>
       </section>

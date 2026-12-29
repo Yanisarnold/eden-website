@@ -6,9 +6,9 @@ import { EnquiryButton } from "@/components/EnquiryModal";
 import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
-  title: "Contact Eden Childcare Group",
+  title: "Contact Eden Childcare",
   description:
-    "Contact Eden Childcare Group by phone, email or WhatsApp and view details for your nearest nursery.",
+    "Contact Eden Childcare by phone, email or WhatsApp and view details for your nearest nursery.",
 };
 
 export default function ContactPage() {

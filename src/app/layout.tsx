@@ -24,9 +24,9 @@ const outfit = Outfit({
 
 const SITE_URL = BUSINESS.siteUrl;
 const SITE_TITLE =
-  "Eden Childcare Group | Nurseries in Streatham, Croydon, Rochester & Tunbridge Wells";
+  "Eden Childcare | Nurseries in Streatham, Croydon, Rochester & Tunbridge Wells";
 const SITE_DESCRIPTION =
-  "Eden Childcare Group offers toddler and pre-school care in Streatham, Croydon, Rochester and Southborough near Tunbridge Wells. Explore nursery locations, age groups, opening hours, funding and current availability.";
+  "Eden Childcare  offers toddler and pre-school care in Streatham, Croydon, Rochester and Southborough near Tunbridge Wells. Explore nursery locations, age groups, opening hours, funding and current availability.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "Arabic speaking nursery London",
     "30 funded hours Lambeth",
     "inclusive nursery SEN",
-    "Eden Childcare Group",
+    "Eden Childcare",
     "Edenchildcare Streatham",
   ],
   authors: [{ name: "Philomena Sadia" }],
@@ -51,14 +51,14 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     type: "website",
     url: SITE_URL,
-    siteName: "Eden Childcare Group",
+    siteName: "Eden Childcare ",
     locale: "en_GB",
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Eden Childcare Group — Ofsted-registered day nursery in Streatham",
+        alt: "Eden Childcare  — Ofsted-registered day nursery in Streatham",
       },
     ],
   },

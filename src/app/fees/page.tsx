@@ -6,7 +6,7 @@ import { PageHero } from "@/components/PageHero";
 import { FeeButton } from "@/components/FeeButton";
 
 export const metadata: Metadata = {
-  title: "Fees | Eden Childcare Group",
+  title: "Fees | Eden Childcare",
   description:
     "Request the current Eden Childcare fee information for your chosen nursery, room and sessions.",
 };

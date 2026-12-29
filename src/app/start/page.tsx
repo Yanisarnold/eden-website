@@ -2,8 +2,8 @@ import { IMAGES } from "@/data/images";
 import { PageHero } from "@/components/PageHero";
 
 export const metadata = {
-  title: "Book a Tour | Eden Childcare Group",
-  description: "Start a nursery enquiry with Eden Childcare Group.",
+  title: "Book a Tour |Eden Childcare",
+  description: "Start a nursery enquiry withEden Childcare.",
   robots: { index: false, follow: true },
 };
 

@@ -1,7 +1,6 @@
-import { Rochester } from "next/font/google";
 
 /**
- * Shared business info for Eden Childcare Group.
+ * Shared business info forEden Childcare.
  * Single source of truth — edit here, updates everywhere.
  *
  * Sources:
@@ -51,58 +50,58 @@ export const ACTIVITY_CARDS = [
   {
     title: "Arts & crafts",
     summary:
-      "Painting, mark-making, collage and creative projects that help children build confidence and fine motor skills.",
-    image: "/eden-activities/arts-and-colours.jpg",
+      "Providing opportunities for children to explore their creativity, express their individuality and develop their imagination through a variety of artistic experiences",
+    image: "/eden-activities/Art&Craft.jpg",
   },
   {
     title: "Outdoor play",
     summary:
       "Fresh-air play, climbing, movement games and garden time built into the weekly rhythm.",
-    image: "/eden-activities/outdoor-play.jpeg",
+    image: "/eden-activities/OutdoorPlay.jpg",
   },
   {
     title: "Maths",
     summary:
-      "Stories, language, numbers, music and guided play matched to each age group and room.",
-    image: "/eden-activities/early-learning.jpg",
+      "Developing children's understanding of numbers, patterns, quantities and mathematical concepts through practical, enjoyable and meaningful experiences",
+    image: "/eden-activities/arts-and-colours.jpg",
   },
   {
     title: "Physical Development",
     summary:
-      "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
+      "education-Encouraging children to develop coordination, strength, balance and independence, whilst building an understanding of healthy lifestyles and personal care",
     image: "/eden-activities/meals-and-routines.jpg",
   },
   {
     title: "Literacy",
     summary:
-      "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
-    image: "/eden-activities/meals-and-routines.jpg",
+      "Inspiring a love of books, stories and language whilst developing the foundations for early reading, comprehension and writing",
+    image: "/eden-activities/Reading.JPG",
   },
   {
     title: "Communication & Languages",
     summary:
-      "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
+      "Supporting children to develop their listening, understanding and speaking skills, enabling them to express themselves confidently and build meaningful relationships with others",
     image: "/eden-activities/meals-and-routines.jpg",
   },
   {
     title: "Understanding the World",
     summary:
-      "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
+      "Encouraging curiosity about the natural world, different communities, cultures and experiences, helping children develop an understanding of the world around them",
     image: "/eden-activities/meals-and-routines.jpg",
   },
   {
     title: "PSED",
     summary:
-      "Calm mealtimes, rest, hygiene habits and predictable daily structure so children know what comes next.",
-    image: "/eden-activities/meals-and-routines.jpg",
+      "Helping children develop a positive sense of identity, manage their emotions, build relationships and become confident, independent individuals.",
+    image: "/eden-activities/PSED.jpg",
   },
 ] as const;
 
 export const BUSINESS = {
   legalName: "Edenchildcare Ltd",
-  tradingName: "Eden Childcare Group",
-  clientSlug: "edenchildcare-group",
-  siteUrl: "https://edenchildcaregroup.co.uk",
+  tradingName: "Eden Childcare",
+  clientSlug: "edenchildcare",
+  siteUrl: "https://edenchildcare.uk",
   leadApiUrl: "/api",
   tagline: "A small group, built around your child.",
   practitioner: {
@@ -138,8 +137,8 @@ export const BUSINESS = {
       Tunbridge: ""
     }
   },
-  email: "admin@edenchildcaregroup.co.uk",
-  admissionsEmail: "admin@edenchildcaregroup.co.uk",
+  email: "admin@edenchildcare.uk",
+  admissionsEmail: "admin@edenchildcare.uk",
   // Founder's working email used on Ofsted/Lambeth filings — kept here for
   // operational fallback only, not displayed publicly on the site.
   founderEmail: "philomenesadia77@gmail.com",
@@ -196,6 +195,7 @@ export const BUSINESS = {
       embedQuery:
         "https://www.google.com/maps?q=57+Pawsons+Road+Thornton+Heath+Croydon+CR0+2QA&output=embed",
       coordinates: { lat: 51.39911, lng: -0.09861 },
+      googleReview:"https://g.page/r/CXAGZ9FvXjArEBM/review"
     },
     {
       slug: "streatham",
@@ -236,6 +236,7 @@ export const BUSINESS = {
       embedQuery:
         "https://www.google.com/maps?q=211-213+Streatham+High+Road+London+SW16+6EG&output=embed",
       coordinates: { lat: 51.42785, lng: -0.13104 },
+      googleReview:"https://g.page/r/CbSZ5rm8_1cAEBM/review"
     },
     {
       slug: "rochester",
@@ -271,6 +272,7 @@ export const BUSINESS = {
       embedQuery:
         "https://www.google.com/maps?q=St+Justus+Church+Clifton+Close+Rochester+Kent+ME2+2HG&output=embed",
       coordinates: { lat: 51.3946, lng: 0.47982 },
+      googleReview:"https://g.page/r/CdThSATUN8e5EBM/review"
     },
     {
       slug: "holden-park",

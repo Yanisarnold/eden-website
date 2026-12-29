@@ -1,5 +1,5 @@
 /**
- * Parent reviews for Eden Childcare Group.
+ * Parent reviews forEden Childcare.
  *
  * The first three carry across from Philomena's earlier years as an
  * Ofsted-registered childminder in Croydon (5★ on her Childcare.co.uk

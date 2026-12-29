@@ -3,7 +3,7 @@ import { IMAGES } from "@/data/images";
 import { NurseryGallery } from "@/components/NurseryGallery";
 import { getNurseryPhotos } from "@/sanity/lib/nursery-photos";
 export const metadata = {
-  title: "Gallery | Eden Childcare Group",
+  title: "Gallery |Eden Childcare",
   description:
     "Explore photos from Eden's nursery rooms in Croydon, Streatham and Rochester, and arrange a visit to your nearest nursery.",
 };
