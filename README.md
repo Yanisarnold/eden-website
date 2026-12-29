@@ -76,10 +76,9 @@ This ZIP excludes `.env.local`, Git history, dependencies, build output, interna
 
 Packaging checks are recorded in `PACKAGE-CHECKS.txt`. The original repository and live website remain unchanged by this handover.
 
-
 ## import folders
 
 - package.json - dependencies and scripts
-- package.lock.json - dependency versions 
+- package.lock.json - dependency versions
 - .env.local - local env variables
 - next.config.json - next.js configuration

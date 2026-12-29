@@ -55,10 +55,8 @@ export function PhotoCarousel({
             />
           </div>
         ))}
-      </div>.
-
-      {children}
-
+      </div>
+      .{children}
       {n > 1 && (
         <>
           <button

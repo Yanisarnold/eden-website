@@ -43,9 +43,9 @@ export default function AboutPage() {
         }
         description={
           <>
-            Eden Childcare is led by {BUSINESS.practitioner.fullName},
-            bringing a warm, family-centred approach to the rooms, routines and
-            care offered across Eden.
+            Eden Childcare is led by {BUSINESS.practitioner.fullName}, bringing
+            a warm, family-centred approach to the rooms, routines and care
+            offered across Eden.
           </>
         }
         image={IMAGES.aboutHero}
