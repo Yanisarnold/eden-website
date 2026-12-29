@@ -13,7 +13,7 @@ interface Programme {
 
 const programmes: Programme[] = [
   {
-    title: "Toddlers",
+    title: "Babies & Toddlers",
     age: "15 months – 3 years",
     description: [
       "From 15 months, children learn through free play, guided activities, outdoor time, meals and rest, with a steady routine that helps them feel secure.",

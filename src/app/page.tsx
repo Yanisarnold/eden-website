@@ -17,7 +17,7 @@ interface RoomCard {
 
 const rooms: RoomCard[] = [
   {
-    title: "Toddlers",
+    title: "Babies & Toddlers",
     age: "15 months – 3 years",
     description:
       "From 15 months, children learn through play, movement, stories, songs and early mark-making, with a steady routine for meals, rest and outdoor time.",
@@ -274,7 +274,7 @@ export default function HomePage() {
           <div className="max-w-xl">
             <div className="text-left">
               <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-eden-green sm:text-xs">
-                Nursery care from 15 months to 4 years
+                Nursery care from 6 months to 5 years
               </p>
               <h1
                 className="mt-5 text-[3.15rem] font-light leading-[0.93] tracking-[-0.035em] text-charcoal sm:text-6xl lg:text-[4rem] xl:text-[4.75rem]"

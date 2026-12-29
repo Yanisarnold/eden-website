@@ -17,7 +17,7 @@ export type Service = {
 
 export const LOCATION_SERVICES = {
   toddlers: {
-    title: "Toddlers",
+    title: "Babies & Toddlers",
     age: "15 months-3 years",
     summary:
       "Active toddler care with language-rich play, early independence, creative activities and calm daily rhythms.",
@@ -172,7 +172,7 @@ export const BUSINESS = {
       strapline:
         "Eden nursery care for families in Thornton Heath, Croydon and nearby areas.",
       overview:
-        "Eden Croydon offers toddler and pre-school care with familiar routines, early learning and close communication with parents.",
+        "Eden Croydon offers babies, toddler and pre-school care with familiar routines, early learning and close communication with parents.",
       availability: {
         label: "Croydon spaces",
         headline: "Now enrolling across our rooms",
@@ -223,7 +223,7 @@ export const BUSINESS = {
         "afterschool",
       ] satisfies LocationServiceKey[],
       hours: "Open Mon-Fri 07:00-19:00",
-      ofsted: "",
+      ofsted: "Expected Standard",
       tags: [
         "Spacious outdoor garden",
         "Dedicated sensory room",

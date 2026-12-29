@@ -26,7 +26,7 @@ const SITE_URL = BUSINESS.siteUrl;
 const SITE_TITLE =
   "Eden Childcare | Nurseries in Streatham, Croydon, Rochester & Tunbridge Wells";
 const SITE_DESCRIPTION =
-  "Eden Childcare  offers toddler and pre-school care in Streatham, Croydon, Rochester and Southborough near Tunbridge Wells. Explore nursery locations, age groups, opening hours, funding and current availability.";
+  "Eden Childcare offers toddler and pre-school care in Streatham, Croydon, Rochester and Southborough near Tunbridge Wells. Explore nursery locations, age groups, opening hours, funding and current availability.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
