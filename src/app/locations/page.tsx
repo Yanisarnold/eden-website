@@ -7,7 +7,7 @@ import { NurserCard } from "@/components/NurseryCards";
 export const metadata: Metadata = {
   title: "Our Nurseries |Eden Childcare",
   description:
-    "FindEden Childcare nurseries in Croydon, Streatham, Rochester and Holden Park in Tunbridge Wells.",
+    "Find Eden Childcare nurseries in Croydon, Streatham, Rochester and Holden Park in Tunbridge Wells.",
 };
 
 export default function LocationsPage() {
